@@ -7,6 +7,10 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
   const open = tasks.filter((t) => t.status === 'open');
   const done = tasks.filter((t) => t.status === 'done');
 
+  const high = open.filter((t) => t.priority === 'high');
+  const medium = open.filter((t) => t.priority === 'medium');
+  const low = open.filter((t) => t.priority === 'low');
+
   return (
     <section className="card">
       <div className="card-head">
@@ -18,11 +22,9 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
 
       {tasks.length === 0 && <p className="empty">No tasks yet. Add the first one above.</p>}
 
-      <ul className="task-list">
-        {open.map((task) => (
-          <TaskRow key={task.id} task={task} />
-        ))}
-      </ul>
+      <TaskGroup label="High priority" tasks={high} defaultOpen />
+      <TaskGroup label="Medium priority" tasks={medium} />
+      <TaskGroup label="Low priority" tasks={low} />
 
       {done.length > 0 && (
         <details className="done-drawer">
@@ -35,6 +37,31 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
         </details>
       )}
     </section>
+  );
+}
+
+function TaskGroup({
+  label,
+  tasks,
+  defaultOpen = false,
+}: {
+  label: string;
+  tasks: Task[];
+  defaultOpen?: boolean;
+}) {
+  if (tasks.length === 0) return null;
+
+  return (
+    <details className="task-group" open={defaultOpen}>
+      <summary>
+        {label} <span className="task-group-count">{tasks.length}</span>
+      </summary>
+      <ul className="task-list">
+        {tasks.map((task) => (
+          <TaskRow key={task.id} task={task} />
+        ))}
+      </ul>
+    </details>
   );
 }
 
