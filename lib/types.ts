@@ -56,15 +56,6 @@ export type PlanSection = {
   updated_at: string;
 };
 
-export type VisionKind = 'text' | 'image';
-
-export type VisionItem = {
-  id: number;
-  kind: VisionKind;
-  content: string;
-  created_at: string;
-};
-
 export type TiktokStatus = 'idea' | 'planned' | 'posted';
 
 export type TiktokIdea = {

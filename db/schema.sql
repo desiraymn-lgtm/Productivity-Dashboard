@@ -150,15 +150,6 @@ update plan_sections set subtitle = '2030–31 · Operate, Scale, Reassess', con
 - [ ] Run a full annual "board meeting" across all 5 domains — recalibrate the next chapter$$
 where section_key = 'year_5';
 
--- ---------- Vision / mood / prayer board ----------
-
-create table if not exists vision_items (
-  id serial primary key,
-  kind text not null default 'text' check (kind in ('text', 'image')),
-  content text not null,
-  created_at timestamptz not null default now()
-);
-
 -- ---------- TikTok content plan ----------
 
 create table if not exists tiktok_ideas (

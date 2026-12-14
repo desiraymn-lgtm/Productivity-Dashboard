@@ -11,7 +11,6 @@ const LINKS = [
   { href: '/gym', label: 'Gym' },
   { href: '/books', label: 'Books' },
   { href: '/goals', label: 'Goals' },
-  { href: '/vision-board', label: 'Vision Board' },
   { href: '/travel', label: 'Travel' },
   { href: '/tiktok', label: 'TikTok Plan' },
   { href: '/business', label: 'Business' },

@@ -14,7 +14,6 @@ writes happen through Server Actions, and each page revalidates after every acti
 - **Books** (`/books`) — cover, author, status, start/end dates, notes (seeded with
   your reading list)
 - **5-Year Plan** (`/five-year-plan`) — editable vision + Year 1–5 sections
-- **Vision Board** (`/vision-board`) — mixed text and image cards
 - **TikTok Plan** (`/tiktok`) — idea bank grouped by content pillar
 - **Business** (`/business`) — acquisition prospects + criteria notes
 - **Budget** (`/budget`) — biweekly paycheck entries (placeholder columns for now)
@@ -42,7 +41,7 @@ npm run db:init
 ```
 
 `db:init` runs `db/schema.sql` against `DATABASE_URL` and creates every table
-(tasks, habits, habit_logs, notes, books, plan_sections, vision_items,
+(tasks, habits, habit_logs, notes, books, plan_sections,
 tiktok_ideas, business_prospects, business_notes, budget_entries), plus seeds
 the daily tracker items and your book list. Safe to re-run for the table
 creation (`create table if not exists`) — the seed inserts use

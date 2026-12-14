@@ -172,22 +172,6 @@ export async function updateVendingSection(sectionKey: string, formData: FormDat
   revalidatePath('/vending');
 }
 
-// ---------- Vision board ----------
-
-export async function addVisionItem(formData: FormData) {
-  const kind = String(formData.get('kind') || 'text');
-  const content = String(formData.get('content') || '').trim();
-  if (!content) return;
-
-  await sql`insert into vision_items (kind, content) values (${kind}, ${content})`;
-  revalidatePath('/vision-board');
-}
-
-export async function deleteVisionItem(id: number) {
-  await sql`delete from vision_items where id = ${id}`;
-  revalidatePath('/vision-board');
-}
-
 // ---------- TikTok plan ----------
 
 export async function updateTiktokVision(formData: FormData) {
