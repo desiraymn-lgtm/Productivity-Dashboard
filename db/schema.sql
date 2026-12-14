@@ -361,6 +361,8 @@ create table if not exists gym_sections (
   updated_at timestamptz not null default now()
 );
 
+delete from gym_sections where section_key = 'progression';
+
 insert into gym_sections (section_key, title, sort_order) values
   ('overview', 'Overview', 0),
   ('monday', 'Monday — Push (Heavy)', 1),
@@ -447,7 +449,7 @@ update gym_sections set
 | Dead Hang | 3 | To failure (build toward 40s) |
 | Band-Assisted Pull-Up | 4 | 5–8 (thinner band as you get stronger) |
 | Negative Pull-Up | 3 | 5 (5-second lower) |
-| Lat Pulldown (close grip) | 3 | 8–10 |
+| Close-Grip Lat Pulldown | 3 | 8–10 |
 | Seated Cable Row | 3 | 10–12 |
 | Single-Arm DB Row | 3 | 10 per side |
 | Face Pulls | 3 | 15 |
