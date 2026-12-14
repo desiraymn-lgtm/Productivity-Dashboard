@@ -40,8 +40,8 @@ export default async function HomePage() {
     sql`select count(*) filter (where status = 'been') as been, count(*) as total from travel_spots`,
     sql`select count(*) as total from tiktok_ideas`,
     sql`select count(*) as total from business_prospects`,
-    sql`select max(updated_at)::text as updated_at from gym_sections`,
-    sql`select max(updated_at)::text as updated_at from vending_sections`,
+    sql`select to_char(max(updated_at), 'YYYY-MM-DD"T"HH24:MI:SS') as updated_at from gym_sections`,
+    sql`select to_char(max(updated_at), 'YYYY-MM-DD"T"HH24:MI:SS') as updated_at from vending_sections`,
     sql`select count(*) as total from plan_sections where section_key <> 'vision'`,
   ]);
 
