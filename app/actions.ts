@@ -322,34 +322,6 @@ export async function deleteRecurringBill(id: number) {
   revalidatePath('/budget');
 }
 
-// ---------- Rewards ----------
-
-export async function addReward(formData: FormData) {
-  const title = String(formData.get('title') || '').trim();
-  if (!title) return;
-  const description = optional(formData, 'description');
-  const cost = formData.get('cost') ? numeric(formData, 'cost') : null;
-  const goalNote = optional(formData, 'goalNote');
-  const imageUrl = optional(formData, 'imageUrl');
-
-  await sql`
-    insert into rewards (title, description, cost, goal_note, image_url)
-    values (${title}, ${description}, ${cost}, ${goalNote}, ${imageUrl})
-  `;
-  revalidatePath('/rewards');
-}
-
-export async function toggleRewardStatus(id: number, currentStatus: string) {
-  const next = currentStatus === 'earned' ? 'wishlist' : 'earned';
-  await sql`update rewards set status = ${next} where id = ${id}`;
-  revalidatePath('/rewards');
-}
-
-export async function deleteReward(id: number) {
-  await sql`delete from rewards where id = ${id}`;
-  revalidatePath('/rewards');
-}
-
 // ---------- Goals ----------
 
 export async function addGoal(formData: FormData) {

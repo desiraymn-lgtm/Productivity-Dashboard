@@ -15,7 +15,6 @@ const LINKS = [
   { href: '/tiktok', label: 'TikTok Plan' },
   { href: '/business', label: 'Business' },
   { href: '/vending', label: 'Vending' },
-  { href: '/rewards', label: 'Rewards' },
 ];
 
 export default function TopNav() {

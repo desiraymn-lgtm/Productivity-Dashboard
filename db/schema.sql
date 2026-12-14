@@ -255,20 +255,6 @@ create table if not exists recurring_bills (
   created_at timestamptz not null default now()
 );
 
--- ---------- Rewards for hitting goals ----------
-
-create table if not exists rewards (
-  id serial primary key,
-  title text not null,
-  description text,
-  cost numeric(10, 2),
-  goal_note text,
-  status text not null default 'wishlist' check (status in ('wishlist', 'earned')),
-  created_at timestamptz not null default now()
-);
-
-alter table rewards add column if not exists image_url text;
-
 -- ---------- Goals ----------
 
 create table if not exists goals (
