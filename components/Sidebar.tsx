@@ -18,7 +18,7 @@ export default function Sidebar({ openTasks, totalTasks, habitsDone, habitsTotal
 
   return (
     <aside className="sidebar">
-      <div className="ledger-head">
+      <div className="ledger-head-card">
         <span className="ledger-eyebrow">
           Entry No. {dayOfYear(today)} / {today.getFullYear()}
         </span>
@@ -26,29 +26,32 @@ export default function Sidebar({ openTasks, totalTasks, habitsDone, habitsTotal
         <div className="ledger-rule" aria-hidden="true" />
       </div>
 
-      <dl className="stat-block">
-        <div className="stat-row">
-          <dt>Tasks open</dt>
-          <dd>
-            {openTasks}
-            <span className="stat-of"> / {totalTasks}</span>
-          </dd>
-        </div>
-        <div className="stat-row">
-          <dt>Habits today</dt>
-          <dd>
-            {habitsDone}
-            <span className="stat-of"> / {habitsTotal}</span>
-          </dd>
-        </div>
-        <div className="stat-row">
-          <dt>Notes kept</dt>
-          <dd>{notesCount}</dd>
-        </div>
-      </dl>
+      <div className="stat-card">
+        <dl className="stat-block">
+          <div className="stat-row">
+            <dt>Tasks open</dt>
+            <dd>
+              {openTasks}
+              <span className="stat-of"> / {totalTasks}</span>
+            </dd>
+          </div>
+          <div className="stat-row">
+            <dt>Habits today</dt>
+            <dd>
+              {habitsDone}
+              <span className="stat-of"> / {habitsTotal}</span>
+            </dd>
+          </div>
+          <div className="stat-row">
+            <dt>Notes kept</dt>
+            <dd>{notesCount}</dd>
+          </div>
+        </dl>
+      </div>
 
-      <p className="ledger-footer">
-        Every line here is written by you — nothing carries over unless you check it off.
+      <p className="ledger-quote">
+        &ldquo;Every line here is written by you — nothing carries over unless you check it
+        off.&rdquo;
       </p>
     </aside>
   );

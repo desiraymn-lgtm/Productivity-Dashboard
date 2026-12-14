@@ -1,5 +1,6 @@
 import { toggleTask, deleteTask } from '@/app/actions';
 import AddTaskForm from './AddTaskForm';
+import { ChecklistIcon } from './icons';
 import { formatDate } from '@/lib/dates';
 import type { Task } from '@/lib/types';
 
@@ -14,7 +15,12 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Tasks</h2>
+        <span className="card-head-label">
+          <span className="card-icon">
+            <ChecklistIcon />
+          </span>
+          <h2>Tasks</h2>
+        </span>
         <span className="tally">{open.length} open</span>
       </div>
 
@@ -79,9 +85,9 @@ function TaskRow({ task }: { task: Task }) {
 
       <div className="task-body">
         <span className="task-title">{task.title}</span>
-        <span className={`task-meta priority-${task.priority}`}>
-          {task.priority}
-          {task.due_date ? ` · due ${formatDate(task.due_date)}` : ''}
+        <span className="task-meta-row">
+          <span className={`priority-pill priority-${task.priority}`}>{task.priority}</span>
+          {task.due_date && <span className="task-due">due {formatDate(task.due_date)}</span>}
         </span>
       </div>
 

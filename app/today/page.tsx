@@ -41,7 +41,7 @@ export default async function TodayPage() {
         habitsTotal={habits.length}
         notesCount={notes.length}
       />
-      <div className="board">
+      <div className="board today-board">
         <TaskList tasks={tasks} />
         <HabitTracker habits={habitsWithStreak} />
         <QuickNotes notes={notes} />

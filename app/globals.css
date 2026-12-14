@@ -170,6 +170,15 @@ select {
   gap: 28px;
 }
 
+.ledger-head-card,
+.stat-card {
+  background: var(--panel);
+  border: 1px solid rgba(78, 7, 20, 0.05);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 2px rgba(78, 7, 20, 0.04), 0 12px 28px rgba(78, 7, 20, 0.07);
+}
+
 .ledger-eyebrow {
   display: block;
   font-family: var(--font-mono), monospace;
@@ -183,15 +192,16 @@ select {
 .ledger-date {
   font-family: var(--font-display), serif;
   font-weight: 700;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1.15;
   margin: 0;
+  color: var(--burgundy);
 }
 
 .ledger-rule {
   margin-top: 18px;
   height: 3px;
-  background: linear-gradient(to right, var(--brass) 0 60%, transparent 60%);
+  background: linear-gradient(to right, var(--caramel) 0 60%, transparent 60%);
   background-size: 12px 3px;
   background-repeat: repeat-x;
   opacity: 0.9;
@@ -199,8 +209,6 @@ select {
 
 .stat-block {
   margin: 0;
-  border-top: 1px solid var(--rule);
-  padding-top: 18px;
 }
 
 .stat-row {
@@ -211,9 +219,23 @@ select {
   border-bottom: 1px dashed var(--rule);
 }
 
+.stat-row:last-child {
+  border-bottom: none;
+}
+
 .stat-row dt {
   font-size: 14px;
   color: var(--muted);
+}
+
+.stat-row dt::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--brass);
+  margin-right: 8px;
 }
 
 .stat-row dd {
@@ -228,11 +250,15 @@ select {
   font-size: 13px;
 }
 
-.ledger-footer {
+.ledger-quote {
+  background: var(--cream);
+  border-radius: 14px;
+  padding: 18px 20px;
   font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
+  line-height: 1.55;
+  color: var(--caramel);
   font-style: italic;
+  text-align: center;
   margin: 0;
 }
 
@@ -398,30 +424,67 @@ select {
   text-transform: capitalize;
 }
 
+.priority-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
 .priority-high {
-  color: var(--rust);
+  background: rgba(78, 7, 20, 0.12);
+  color: var(--burgundy);
 }
 
 .priority-medium {
+  background: rgba(185, 131, 90, 0.2);
   color: var(--brass);
 }
 
 .priority-low {
+  background: rgba(111, 125, 94, 0.14);
   color: var(--sage);
 }
 
-.habit-streak {
-  font-size: 12px;
-  color: var(--muted);
+.task-meta-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  margin-top: 2px;
 }
 
-.tally-marks {
-  font-family: var(--font-mono), monospace;
-  color: var(--brass);
-  letter-spacing: 1px;
+.task-due {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.habit-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 120px;
+}
+
+.habit-progress-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.habit-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--caramel), var(--burgundy));
+}
+
+.habit-progress-label {
+  font-size: 11px;
+  color: var(--muted);
 }
 
 .row-delete {
@@ -490,6 +553,109 @@ select {
 .task-group .task-list {
   max-height: 320px;
   overflow-y: auto;
+}
+
+/* ---------- Today page (card/header styling scoped so it doesn't leak
+   into the Budget/Business pages, which reuse .card/.task-row/.note-row) ---------- */
+
+.today-board .card {
+  border: 1px solid rgba(78, 7, 20, 0.05);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(78, 7, 20, 0.04), 0 12px 28px rgba(78, 7, 20, 0.07);
+}
+
+.today-board .card-head {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 10px 14px;
+  align-items: center;
+}
+
+.card-head-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-icon {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--panel);
+  color: var(--caramel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.today-board .card-head h2 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--caramel);
+  margin: 0;
+}
+
+.today-board .tally {
+  background: var(--panel);
+  color: var(--muted);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.today-board .add-form input[type='text'],
+.today-board .add-form input:not([type]),
+.today-board .add-form input[type='date'],
+.today-board .add-form select {
+  border-radius: 10px;
+  border-color: rgba(78, 7, 20, 0.08);
+}
+
+.today-board .add-form button {
+  background: var(--burgundy);
+  border-radius: 10px;
+}
+
+.today-board .task-row,
+.today-board .habit-row {
+  border-radius: 10px;
+  padding: 11px 6px;
+  border-bottom: 1px solid rgba(78, 7, 20, 0.06);
+}
+
+.today-board .task-row:hover,
+.today-board .habit-row:hover {
+  background: var(--panel-hover);
+}
+
+.today-board .checkbox {
+  border-radius: 6px;
+  border-color: var(--taupe);
+}
+
+.today-board .note-row {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 14px 16px;
+  border-bottom: none;
+  margin-bottom: 10px;
+}
+
+.today-board .note-row:last-child {
+  margin-bottom: 0;
+}
+
+.today-board .note-meta {
+  color: var(--caramel);
 }
 
 /* ---------- Notes ---------- */
