@@ -1,12 +1,19 @@
-import { toggleHabitToday, deleteHabit } from '@/app/actions';
+import { toggleHabitLogDate, deleteHabit } from '@/app/actions';
 import AddHabitForm from './AddHabitForm';
 import { SparkIcon } from './icons';
+import { currentWeekDays } from '@/lib/dates';
+import { habitColorVar } from '@/lib/habitColors';
 import type { HabitWithStreak } from '@/lib/types';
 
-const STREAK_GOAL = 30;
-
-export default function HabitTracker({ habits }: { habits: HabitWithStreak[] }) {
+export default function HabitTracker({
+  habits,
+  logsByHabit,
+}: {
+  habits: HabitWithStreak[];
+  logsByHabit: Record<number, string[]>;
+}) {
   const doneToday = habits.filter((h) => h.doneToday).length;
+  const days = currentWeekDays();
 
   return (
     <section className="card">
@@ -26,44 +33,64 @@ export default function HabitTracker({ habits }: { habits: HabitWithStreak[] }) 
 
       {habits.length === 0 && <p className="empty">No habits yet. Add one to start a streak.</p>}
 
-      <ul className="habit-list">
-        {habits.map((habit) => {
-          const toggleWithId = toggleHabitToday.bind(null, habit.id, habit.doneToday);
-          const deleteWithId = deleteHabit.bind(null, habit.id);
+      {habits.length > 0 && (
+        <div className="habit-table-wrap">
+          <table className="habit-table">
+            <thead>
+              <tr>
+                <th className="habit-table-name-col">Habit</th>
+                {days.map((day) => (
+                  <th key={day.key} className={day.isToday ? 'is-today' : ''}>
+                    {day.label}
+                  </th>
+                ))}
+                <th>Streak</th>
+                <th aria-hidden="true" />
+              </tr>
+            </thead>
+            <tbody>
+              {habits.map((habit, i) => {
+                const color = habitColorVar(i);
+                const logged = logsByHabit[habit.id] ?? [];
+                const deleteWithId = deleteHabit.bind(null, habit.id);
 
-          return (
-            <li key={habit.id} className="habit-row">
-              <form action={toggleWithId}>
-                <button
-                  type="submit"
-                  className={`checkbox${habit.doneToday ? ' is-checked' : ''}`}
-                  aria-label={habit.doneToday ? 'Mark as not done today' : 'Mark as done today'}
-                >
-                  {habit.doneToday ? '✓' : ''}
-                </button>
-              </form>
-
-              <div className="habit-body">
-                <span className="habit-name">{habit.name}</span>
-                <span className="habit-progress">
-                  <span className="habit-progress-bar">
-                    <span style={{ width: `${Math.min(habit.streak, STREAK_GOAL) / STREAK_GOAL * 100}%` }} />
-                  </span>
-                  <span className="habit-progress-label">
-                    {habit.streak > 0 ? `${habit.streak} day streak` : 'no streak yet'}
-                  </span>
-                </span>
-              </div>
-
-              <form action={deleteWithId}>
-                <button type="submit" className="row-delete" aria-label="Delete habit">
-                  ×
-                </button>
-              </form>
-            </li>
-          );
-        })}
-      </ul>
+                return (
+                  <tr key={habit.id}>
+                    <td className="habit-table-name-col">
+                      <span className="habit-dot" style={{ background: color }} aria-hidden="true" />
+                      {habit.name}
+                    </td>
+                    {days.map((day) => {
+                      const done = logged.includes(day.key);
+                      const toggleWithDate = toggleHabitLogDate.bind(null, habit.id, day.key, done);
+                      return (
+                        <td key={day.key}>
+                          <form action={toggleWithDate}>
+                            <button
+                              type="submit"
+                              className={`habit-week-dot${done ? ' is-done' : ''}${day.isToday ? ' is-today' : ''}`}
+                              style={done ? { background: color, borderColor: color } : undefined}
+                              aria-label={`${habit.name} — ${day.label}`}
+                            />
+                          </form>
+                        </td>
+                      );
+                    })}
+                    <td className="habit-table-streak">{habit.streak > 0 ? `${habit.streak}d` : '—'}</td>
+                    <td>
+                      <form action={deleteWithId}>
+                        <button type="submit" className="row-delete" aria-label="Delete habit">
+                          ×
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }

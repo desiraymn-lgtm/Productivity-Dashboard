@@ -43,7 +43,7 @@ export default async function TodayPage() {
       />
       <div className="board today-board">
         <TaskList tasks={tasks} />
-        <HabitTracker habits={habitsWithStreak} />
+        <HabitTracker habits={habitsWithStreak} logsByHabit={Object.fromEntries(logsByHabit)} />
         <QuickNotes notes={notes} />
       </div>
     </main>

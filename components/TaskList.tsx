@@ -35,11 +35,15 @@ export default function TaskList({ tasks }: { tasks: Task[] }) {
       {done.length > 0 && (
         <details className="done-drawer">
           <summary>{done.length} completed</summary>
-          <ul className="task-list">
-            {done.map((task) => (
-              <TaskRow key={task.id} task={task} />
-            ))}
-          </ul>
+          <div className="task-table-wrap">
+            <table className="task-table">
+              <tbody>
+                {done.map((task) => (
+                  <TaskRow key={task.id} task={task} />
+                ))}
+              </tbody>
+            </table>
+          </div>
         </details>
       )}
     </section>
@@ -62,11 +66,15 @@ function TaskGroup({
       <summary>
         {label} <span className="task-group-count">{tasks.length}</span>
       </summary>
-      <ul className="task-list">
-        {tasks.map((task) => (
-          <TaskRow key={task.id} task={task} />
-        ))}
-      </ul>
+      <div className="task-table-wrap">
+        <table className="task-table">
+          <tbody>
+            {tasks.map((task) => (
+              <TaskRow key={task.id} task={task} />
+            ))}
+          </tbody>
+        </table>
+      </div>
     </details>
   );
 }
@@ -76,26 +84,30 @@ function TaskRow({ task }: { task: Task }) {
   const deleteWithId = deleteTask.bind(null, task.id);
 
   return (
-    <li className={`task-row${task.status === 'done' ? ' is-done' : ''}`}>
-      <form action={toggleWithId}>
-        <button type="submit" className="checkbox" aria-label={task.status === 'done' ? 'Mark as open' : 'Mark as done'}>
-          {task.status === 'done' ? '✓' : ''}
-        </button>
-      </form>
-
-      <div className="task-body">
-        <span className="task-title">{task.title}</span>
-        <span className="task-meta-row">
-          <span className={`priority-pill priority-${task.priority}`}>{task.priority}</span>
-          {task.due_date && <span className="task-due">due {formatDate(task.due_date)}</span>}
-        </span>
-      </div>
-
-      <form action={deleteWithId}>
-        <button type="submit" className="row-delete" aria-label="Delete task">
-          ×
-        </button>
-      </form>
-    </li>
+    <tr className={task.status === 'done' ? 'is-done' : ''}>
+      <td className="task-table-check">
+        <form action={toggleWithId}>
+          <button
+            type="submit"
+            className={`checkbox${task.status === 'done' ? ' is-checked' : ''}`}
+            aria-label={task.status === 'done' ? 'Mark as open' : 'Mark as done'}
+          >
+            {task.status === 'done' ? '✓' : ''}
+          </button>
+        </form>
+      </td>
+      <td className="task-table-title">
+        <span className={`priority-dot priority-${task.priority}`} aria-hidden="true" />
+        {task.title}
+      </td>
+      <td className="task-table-due">{task.due_date ? formatDate(task.due_date) : '—'}</td>
+      <td className="task-table-actions">
+        <form action={deleteWithId}>
+          <button type="submit" className="row-delete" aria-label="Delete task">
+            ×
+          </button>
+        </form>
+      </td>
+    </tr>
   );
 }
