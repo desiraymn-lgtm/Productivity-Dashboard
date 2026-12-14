@@ -377,25 +377,45 @@ insert into gym_sections (section_key, title, sort_order) values
   ('wednesday', 'Wednesday — Rest / Active Recovery', 3),
   ('thursday', 'Thursday — Legs (Heavy)', 4),
   ('friday', 'Friday — Mat Pilates', 5),
-  ('saturday', 'Saturday — Legs (Moderate) + Tennis', 6),
-  ('sunday', 'Sunday — Tennis Match', 7)
+  ('saturday', 'Saturday — Legs (Moderate), Second Leg Day', 6),
+  ('sunday', 'Sunday — Tennis Match', 7),
+  ('rules', 'Rules That Make It Work', 8),
+  ('meal_plan', 'Meal Plan (~1,800 kcal / ~140g protein)', 9),
+  ('nutrition_habits', 'Habits That Decide the Result', 10)
 on conflict (section_key) do nothing;
 
-delete from gym_sections where section_key = 'progression';
-
--- UPDATE (not INSERT) so this is safe to re-run against a database that
--- already has these rows.
+-- Seeded from the user's Fat-Loss Plan doc (Evolt 360 scan Nov 17, 2026;
+-- plan built Nov 20, 2026, updated Nov 24, 2026). UPDATE (not INSERT) so
+-- this is safe to re-run against a database that already has these rows.
 
 update gym_sections set
   title = 'Overview',
-  subtitle = 'Daily Targets & Weekly Schedule',
-  content = $$**Daily:** 30-min morning walk — 5:30am, or 4:30am on 7:30-meeting days.
+  subtitle = 'Fat-Loss Plan — Built Nov 20, 2026',
+  content = $$Built Fri Nov 20, 2026 from your Evolt 360 scan (Nov 17, 2026).
 
-**Daily targets:** ~1,800 kcal/day, ~140g protein, 8,000–10,000 steps.
+## Your Numbers (Nov 17 Scan)
 
-Your Visual Workout Guide has all of this with demo videos too.
+- Weight: 157.6 lb | Height: 5'7" | Age: 26
+- Body fat: 28.1% (44.3 lb fat mass) — flagged High, mostly torso and arms
+- Lean body mass: 113.3 lb (Optimal) | Skeletal muscle: 62.6 lb (Optimal) — the muscle base is good
+- BMR: 1,480 kcal | Total daily burn (TEE): ~2,279 kcal
+- Visceral fat level 6 (Balanced), waist-to-hip 0.8 (Optimal), BWI 8.0/10, bio age 26
+
+Starting Ledger stats were 151.2 lb / 26.0% — up ~6 lb since then. The muscle is there; this is a fat-loss job, not a rebuild. The plan protects the muscle while the fat comes off.
+
+## The Targets
+
+- **Goal:** 140 lb with muscle kept. If lean mass holds ~113 lb, 140 lb lands near 19–20% body fat. First milestone: 150 lb (~24–25% body fat).
+- **Rate:** 0.5–1 lb/week — faster risks the pull-up goal and the muscle.
+- **Calories:** ~1,800/day (burn is ~2,279, so a ~480 kcal deficit). The scan's suggested 1,480–1,580 equals BMR — too aggressive to sustain; 1,800 gets there a bit slower without tanking energy or training.
+- **Protein:** ~140g/day (~1g per lb of goal weight) — the single most important number, protects the 113 lb of lean mass.
+- **Carbs/fat:** ~160g carbs (timed around training), ~60g fat — don't chase these as hard as protein and total calories.
+- **Steps:** 8,000–10,000/day. The 5:30am walk banks ~3,000–3,500 before breakfast.
+- **Water:** ~2.5–3 L/day.
 
 ## Weekly Schedule
+
+Same weekly rhythm, gym at 6:30pm. Changes from the last version: heavier top sets with progression, a short conditioning finisher Tue/Thu, pull-up work kept front and center.
 
 | Day | Focus |
 |---|---|
@@ -404,8 +424,10 @@ Your Visual Workout Guide has all of this with demo videos too.
 | Wednesday | Rest / active recovery |
 | Thursday | Legs (heavy) |
 | Friday | Mat Pilates |
-| Saturday | Legs (moderate) + tennis 10am–1pm |
-| Sunday | Tennis match |$$
+| Saturday | Legs (moderate) — second leg day |
+| Sunday | Tennis match |
+
+**Daily:** Morning walk 30 min (5:30am; 4:30am on 7:30-meeting days).$$
 where section_key = 'overview';
 
 update gym_sections set
@@ -417,9 +439,13 @@ update gym_sections set
 | Incline DB Press | 3 | 8–10 |
 | Seated DB Shoulder Press | 3 | 8–10 |
 | Lateral Raises | 3 | 12–15 |
-| Chest Fly | 3 | 12–15 |
-| Tricep Pushdown | 3 | 12–15 |
-| Overhead Extension | 3 | To failure |$$
+| Cable/Machine Chest Fly | 3 | 12–15 |
+| Tricep Rope Pushdown | 3 | 12–15 |
+| Overhead Extension | 3 | To failure |
+
+Top set first — heavier than before.
+
+**Progression:** when you hit the top of the rep range on every set, add 2.5–5 lb next week.$$
 where section_key = 'monday';
 
 update gym_sections set
@@ -427,27 +453,28 @@ update gym_sections set
   subtitle = 'Back / Biceps',
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
-| Dead Hang | 3 | To failure |
-| Band-Assisted Pull-Ups | 4 | 5–8 |
-| Negative Pull-Ups | 3 | 5 |
-| Lat Pulldown | 3 | 8–10 |
+| Dead Hang | 3 | To failure (build toward 40s) |
+| Band-Assisted Pull-Up | 4 | 5–8 (thinner band as you get stronger) |
+| Negative Pull-Up | 3 | 5 (5-second lower) |
+| Lat Pulldown (close grip) | 3 | 8–10 |
 | Seated Cable Row | 3 | 10–12 |
 | Single-Arm DB Row | 3 | 10 per side |
 | Face Pulls | 3 | 15 |
-| DB Curls | 3 | 10–12 |
-| Hammer Curls | 3 | To failure |
+| DB Bicep Curl | 3 | 10–12 |
+| Hammer Curl | 3 | To failure |
 
-**Finisher:** 10 min incline treadmill walk (12% incline @ 3 mph)$$
+**Finisher:** 10 min incline treadmill walk, 12% grade, 3 mph.$$
 where section_key = 'tuesday';
 
 update gym_sections set
   title = 'Wednesday — Rest / Active Recovery',
   subtitle = 'No Gym',
-  content = $$No gym today.
+  content = $$No gym session.
 
-- Morning walk
-- Steps
-- Optional stretching$$
+- Morning walk and daily steps only
+- Stretching if you want it
+
+Replaces the old Wednesday Pilates slot (moved to Friday) — keeps a recovery day between Pull and heavy Legs.$$
 where section_key = 'wednesday';
 
 update gym_sections set
@@ -455,14 +482,15 @@ update gym_sections set
   subtitle = null,
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
-| Squat | 4 | 6–8 |
+| Squat | 4 | 6–8 (top set heavy) |
 | Romanian Deadlift | 4 | 8–10 |
 | Hip Thrust | 3 | 10–12 |
 | Walking Lunges | 3 | 10 per leg |
 | Leg Press or Bulgarian Split Squat | 3 | 10–12 |
 | Standing Calf Raise | 3 | 15–20 |
+| Back Extensions | 3 | 12–15 |
 
-**Finisher:** 8 rounds — 30 sec bike/rower sprint, 30 sec easy$$
+**Finisher:** 8 rounds — 30 sec bike or rower sprint, 30 sec easy.$$
 where section_key = 'thursday';
 
 update gym_sections set
@@ -475,11 +503,13 @@ update gym_sections set
 | Single-Leg Stretch | 3 | 10 per side |
 | Plank | 3 | 30–45 sec hold |
 | Side Plank | 2 | 20–30 sec per side |
-| Bird Dog | 3 | 8 per side |$$
+| Bird Dog | 3 | 8 per side |
+
+Full circuit, moved from Wednesday. The old Friday light-upper day is dropped.$$
 where section_key = 'friday';
 
 update gym_sections set
-  title = 'Saturday — Legs (Moderate) + Tennis',
+  title = 'Saturday — Legs (Moderate), Second Leg Day',
   subtitle = null,
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
@@ -487,15 +517,74 @@ update gym_sections set
 | Glute Bridge | 3 | 15 |
 | Step-Ups | 3 | 10 per leg |
 | Standing Calf Raise | 2 | 15–20 |
+| Back Extensions | 3 | 12–15 |
 
-Plus tennis, 10am–1pm.$$
+This is a real leg day now, not optional — two leg days (Thu heavy + Sat moderate) against two upper days (Mon Push + Tue Pull).
+
+Plus tennis, 10am–1pm. If the week truly beat you up, one skipped Saturday won't undo anything — just don't make it a habit.$$
 where section_key = 'saturday';
 
 update gym_sections set
   title = 'Sunday — Tennis Match',
   subtitle = 'Cardio Day',
-  content = $$Cardio day — tennis match. Warm up and stretch after.$$
+  content = $$Cardio day. Warm up properly, cool down and stretch after.$$
 where section_key = 'sunday';
+
+update gym_sections set
+  content = $$- Finishers are short on purpose — they add burn without wrecking recovery. Don't extend them.
+- If a lift stalls 2 weeks in a row, check sleep and protein before changing the exercise.
+- Weigh in 3–4 mornings/week (after bathroom, before food) and judge by the weekly average, not single days.
+- Re-scan in 8–12 weeks to confirm fat mass is dropping and lean mass is holding.$$
+where section_key = 'rules';
+
+update gym_sections set
+  content = $$Structure: 3 meals + 1 snack. Protein at every meal (~35–45g each). Carbs heaviest at lunch and the pre/post-workout window. Cook once, eat twice where possible.
+
+## Breakfast (pick one, ~450 kcal / ~35g protein)
+
+- Greek yogurt bowl: 1 cup nonfat Greek yogurt, 1 scoop whey stirred in, berries, 1 tbsp chia.
+- Egg plate: 2 eggs + 3 egg whites scrambled, turkey sausage, 1 slice whole-grain toast, fruit.
+- Protein oats: ½ cup oats cooked with 1 scoop whey, peanut butter (1 tbsp), banana half.
+
+## Lunch (pick one, ~550 kcal / ~45g protein)
+
+- Chicken power bowl: 5 oz grilled chicken, 1 cup rice, black beans ½ cup, corn, salsa, light cheese, greens.
+- Salmon plate: 5 oz salmon, small sweet potato, green beans or asparagus.
+- Turkey wrap + side salad: whole-grain wrap, 5 oz deli turkey or leftover chicken, cheese, veggies, mustard/light mayo; salad with light dressing.
+- Leftovers from dinner (cook double).
+
+## Pre-Workout Snack (~150–200 kcal)
+
+Rice cakes + small banana, or a protein shake, or Greek yogurt cup. Eat 60–90 min before the 6:30pm gym session.
+
+## Dinner (pick one, ~600 kcal / ~45g protein)
+
+- Lean beef & veg: 5 oz sirloin or 93% lean ground beef, 1 cup rice or roasted potatoes, big veg side.
+- Chicken stir-fry: 5–6 oz chicken, frozen stir-fry veg, 1 cup jasmine rice, light soy/garlic sauce.
+- Shrimp or fish tacos: corn tortillas, cabbage slaw, light chipotle yogurt sauce, side of beans.
+- Chicken soup/stew night: chicken, potatoes, carrots, celery — easy to meal-prep for 3 days.
+
+## Sample Day (All-In)
+
+- 5:30am: warm lemon-ginger water → walk
+- Breakfast: Greek yogurt bowl (~450 kcal, 38g protein)
+- Lunch: Chicken power bowl (~550 kcal, 46g protein)
+- Snack: protein shake + banana (~200 kcal, 25g protein)
+- Dinner: Chicken stir-fry (~600 kcal, 45g protein)
+- Total: ~1,800 kcal, ~154g protein$$
+where section_key = 'meal_plan';
+
+update gym_sections set
+  content = $$- Hit protein first, every meal. If the day goes sideways, calories matter more than perfection.
+- Restaurant/potluck days: fill half the plate with protein + veg first, enjoy some of the rest, don't "make up for it" the next day.
+- One flexible meal per week, planned (date night counts) — not a cheat day, just a meal.
+- Sunday 20-min prep: cook chicken, rice, and one big pot meal; wash greens; portion snacks. This is what makes the week run itself.
+- Alcohol: keep it occasional — it stalls fat loss more than the calories suggest (sleep + appetite).
+
+## Grocery Staples
+
+Chicken breast, salmon, lean ground beef/sirloin, shrimp, eggs + egg whites, nonfat Greek yogurt, whey protein, rice, oats, sweet potatoes, corn tortillas, black beans, berries, bananas, salad greens, frozen stir-fry veg, chia seeds, salsa, light dressings.$$
+where section_key = 'nutrition_habits';
 
 -- ---------- 5-Year Plan: restructure to 7 domains + confirmed numbers ----------
 -- UPDATE (not INSERT) so this is safe to re-run against a database that
