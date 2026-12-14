@@ -356,7 +356,7 @@ insert into gym_sections (section_key, title, sort_order) values
   ('wednesday', 'Wednesday — Rest / Active Recovery', 3),
   ('thursday', 'Thursday — Legs (Heavy)', 4),
   ('friday', 'Friday — Mat Pilates', 5),
-  ('saturday', 'Saturday — Legs (Moderate), Second Leg Day', 6),
+  ('saturday', 'Saturday — Legs (Moderate)', 6),
   ('sunday', 'Sunday — Tennis Match', 7),
   ('rules', 'Rules That Make It Work', 8),
   ('meal_plan', 'Meal Plan (~1,800 kcal / ~140g protein)', 9),
@@ -488,8 +488,8 @@ Full circuit, moved from Wednesday. The old Friday light-upper day is dropped.$$
 where section_key = 'friday';
 
 update gym_sections set
-  title = 'Saturday — Legs (Moderate), Second Leg Day',
-  subtitle = null,
+  title = 'Saturday — Legs (Moderate)',
+  subtitle = '+ Tennis, 10am–1pm',
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
 | Goblet Squat | 3 | 12–15 |
