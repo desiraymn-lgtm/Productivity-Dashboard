@@ -819,3 +819,81 @@ insert into goals (title, notes, category) values
   ('Reserve weeknight windows for one project at a time', 'Post-gym (~1-1.5 hrs) goes to light acquisition research or content batching — not both every night.', 'Entrepreneurship'),
   ('Sunday 30-minute board meeting', 'Review budget, fund balances, and deal/content progress.', 'Wealth')
 on conflict do nothing;
+
+-- ---------- Travel: wishlist destinations with photos ----------
+-- All added as status = 'want'. Photos are real Wikimedia Commons files,
+-- hotlinked via Commons' Special:FilePath redirect (stable, no
+-- hash-guessing involved). travel_spots has no unique constraint on
+-- `place`, so each insert is guarded with a "not exists" check.
+
+insert into travel_spots (place, status, image_url)
+select 'Costa Rica', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/CostaRica_ManuelAntonioNationalPark_EspadillaSur_Pano_(pixinn.net).jpg'
+where not exists (select 1 from travel_spots where place = 'Costa Rica');
+
+insert into travel_spots (place, status, image_url)
+select 'Saint Lucia', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/PetitPiton.JPG'
+where not exists (select 1 from travel_spots where place = 'Saint Lucia');
+
+insert into travel_spots (place, status, image_url)
+select 'U.S. Virgin Islands', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/St_John_Trunk_Bay_3.jpg'
+where not exists (select 1 from travel_spots where place = 'U.S. Virgin Islands');
+
+insert into travel_spots (place, status, image_url)
+select 'Banff, Canada', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/1_lake_louise_pano_2019.jpg'
+where not exists (select 1 from travel_spots where place = 'Banff, Canada');
+
+insert into travel_spots (place, status, image_url)
+select 'Toronto, Canada', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Toronto_Skyline.jpg'
+where not exists (select 1 from travel_spots where place = 'Toronto, Canada');
+
+insert into travel_spots (place, status, image_url)
+select 'Mexico City', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Zocalo_cathedral.jpg'
+where not exists (select 1 from travel_spots where place = 'Mexico City');
+
+insert into travel_spots (place, status, image_url)
+select 'Guatemala', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Volcan_de_Agua,_Antigua_(4137249125).jpg'
+where not exists (select 1 from travel_spots where place = 'Guatemala');
+
+insert into travel_spots (place, status, image_url)
+select 'Turkey', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg'
+where not exists (select 1 from travel_spots where place = 'Turkey');
+
+insert into travel_spots (place, status, image_url)
+select 'Dubai', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Burj_Dubai_001.jpg'
+where not exists (select 1 from travel_spots where place = 'Dubai');
+
+insert into travel_spots (place, status, image_url)
+select 'London', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006.jpg'
+where not exists (select 1 from travel_spots where place = 'London');
+
+insert into travel_spots (place, status, image_url)
+select 'Paris', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg'
+where not exists (select 1 from travel_spots where place = 'Paris');
+
+insert into travel_spots (place, status, image_url)
+select 'Spain', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Sagrada_Familia_02.jpg'
+where not exists (select 1 from travel_spots where place = 'Spain');
+
+insert into travel_spots (place, status, image_url)
+select 'Italy', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_di_Roma_panoramic.jpg'
+where not exists (select 1 from travel_spots where place = 'Italy');
+
+insert into travel_spots (place, status, image_url)
+select 'Colorado (US)', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Moraine_Park_Valley,_Rocky_Mountain_National_Park.jpg'
+where not exists (select 1 from travel_spots where place = 'Colorado (US)');
+
+insert into travel_spots (place, status, image_url)
+select 'Brazil', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Christ_the_Redeemer_-_Cristo_Redentor.jpg'
+where not exists (select 1 from travel_spots where place = 'Brazil');
+
+insert into travel_spots (place, status, image_url)
+select 'Utah', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Delicate_Arch_in_Arches_NP_1.jpg'
+where not exists (select 1 from travel_spots where place = 'Utah');
+
+insert into travel_spots (place, status, image_url)
+select 'Oregon', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Multnomah_Falls_on_2_August_2012.jpg'
+where not exists (select 1 from travel_spots where place = 'Oregon');
+
+insert into travel_spots (place, status, image_url)
+select 'Hawaii', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_(2024)-L1004709.jpg'
+where not exists (select 1 from travel_spots where place = 'Hawaii');
