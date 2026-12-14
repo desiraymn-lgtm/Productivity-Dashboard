@@ -13,7 +13,7 @@ export default async function GymPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>Gym</h1>
-        <p>Your 4-Week Strength &amp; Tone-Up Plan — edit any day in place as your routine evolves.</p>
+        <p>Your Fat-Loss Plan. Tap a section to expand it.</p>
       </div>
       <div className="plan-timeline">
         {sections.map((section) => (

@@ -6,16 +6,16 @@ import { usePathname } from 'next/navigation';
 const LINKS = [
   { href: '/', label: 'Today' },
   { href: '/daily', label: 'Daily Tracker' },
+  { href: '/budget', label: 'Budget' },
+  { href: '/five-year-plan', label: '5-Year Plan' },
   { href: '/gym', label: 'Gym' },
   { href: '/books', label: 'Books' },
-  { href: '/five-year-plan', label: '5-Year Plan' },
-  { href: '/vision-board', label: 'Vision Board' },
   { href: '/goals', label: 'Goals' },
+  { href: '/vision-board', label: 'Vision Board' },
   { href: '/travel', label: 'Travel' },
   { href: '/tiktok', label: 'TikTok Plan' },
   { href: '/business', label: 'Business' },
   { href: '/vending', label: 'Vending' },
-  { href: '/budget', label: 'Budget' },
   { href: '/rewards', label: 'Rewards' },
 ];
 

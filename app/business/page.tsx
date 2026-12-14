@@ -16,7 +16,7 @@ export default async function BusinessPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>Business</h1>
-        <p>Tracking prospects for the business you're looking to buy — an established, "boring" business from a retiring owner.</p>
+        <p>Prospects for the business you're looking to buy.</p>
       </div>
       <AddProspectForm />
       <ProspectGrid prospects={prospects} />
