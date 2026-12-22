@@ -150,15 +150,6 @@ update plan_sections set subtitle = '2030–31 · Operate, Scale, Reassess', con
 - [ ] Run a full annual "board meeting" across all 5 domains — recalibrate the next chapter$$
 where section_key = 'year_5';
 
--- ---------- Vision / mood / prayer board ----------
-
-create table if not exists vision_items (
-  id serial primary key,
-  kind text not null default 'text' check (kind in ('text', 'image')),
-  content text not null,
-  created_at timestamptz not null default now()
-);
-
 -- ---------- TikTok content plan ----------
 
 create table if not exists tiktok_ideas (
@@ -264,20 +255,6 @@ create table if not exists recurring_bills (
   created_at timestamptz not null default now()
 );
 
--- ---------- Rewards for hitting goals ----------
-
-create table if not exists rewards (
-  id serial primary key,
-  title text not null,
-  description text,
-  cost numeric(10, 2),
-  goal_note text,
-  status text not null default 'wishlist' check (status in ('wishlist', 'earned')),
-  created_at timestamptz not null default now()
-);
-
-alter table rewards add column if not exists image_url text;
-
 -- ---------- Goals ----------
 
 create table if not exists goals (
@@ -370,6 +347,8 @@ create table if not exists gym_sections (
   updated_at timestamptz not null default now()
 );
 
+delete from gym_sections where section_key = 'progression';
+
 insert into gym_sections (section_key, title, sort_order) values
   ('overview', 'Overview', 0),
   ('monday', 'Monday — Push (Heavy)', 1),
@@ -377,25 +356,45 @@ insert into gym_sections (section_key, title, sort_order) values
   ('wednesday', 'Wednesday — Rest / Active Recovery', 3),
   ('thursday', 'Thursday — Legs (Heavy)', 4),
   ('friday', 'Friday — Mat Pilates', 5),
-  ('saturday', 'Saturday — Legs (Moderate) + Tennis', 6),
-  ('sunday', 'Sunday — Tennis Match', 7)
+  ('saturday', 'Saturday — Legs (Moderate)', 6),
+  ('sunday', 'Sunday — Tennis Match', 7),
+  ('rules', 'Rules That Make It Work', 8),
+  ('meal_plan', 'Meal Plan (~1,800 kcal / ~140g protein)', 9),
+  ('nutrition_habits', 'Habits That Decide the Result', 10)
 on conflict (section_key) do nothing;
 
-delete from gym_sections where section_key = 'progression';
-
--- UPDATE (not INSERT) so this is safe to re-run against a database that
--- already has these rows.
+-- Seeded from the user's Fat-Loss Plan doc (Evolt 360 scan Nov 17, 2026;
+-- plan built Nov 20, 2026, updated Nov 24, 2026). UPDATE (not INSERT) so
+-- this is safe to re-run against a database that already has these rows.
 
 update gym_sections set
   title = 'Overview',
-  subtitle = 'Daily Targets & Weekly Schedule',
-  content = $$**Daily:** 30-min morning walk — 5:30am, or 4:30am on 7:30-meeting days.
+  subtitle = 'Fat-Loss Plan — Built Nov 20, 2026',
+  content = $$Built Fri Nov 20, 2026 from your Evolt 360 scan (Nov 17, 2026).
 
-**Daily targets:** ~1,800 kcal/day, ~140g protein, 8,000–10,000 steps.
+## Your Numbers (Nov 17 Scan)
 
-Your Visual Workout Guide has all of this with demo videos too.
+- Weight: 157.6 lb | Height: 5'7" | Age: 26
+- Body fat: 28.1% (44.3 lb fat mass) — flagged High, mostly torso and arms
+- Lean body mass: 113.3 lb (Optimal) | Skeletal muscle: 62.6 lb (Optimal) — the muscle base is good
+- BMR: 1,480 kcal | Total daily burn (TEE): ~2,279 kcal
+- Visceral fat level 6 (Balanced), waist-to-hip 0.8 (Optimal), BWI 8.0/10, bio age 26
+
+Starting Ledger stats were 151.2 lb / 26.0% — up ~6 lb since then. The muscle is there; this is a fat-loss job, not a rebuild. The plan protects the muscle while the fat comes off.
+
+## The Targets
+
+- **Goal:** 140 lb with muscle kept. If lean mass holds ~113 lb, 140 lb lands near 19–20% body fat. First milestone: 150 lb (~24–25% body fat).
+- **Rate:** 0.5–1 lb/week — faster risks the pull-up goal and the muscle.
+- **Calories:** ~1,800/day (burn is ~2,279, so a ~480 kcal deficit). The scan's suggested 1,480–1,580 equals BMR — too aggressive to sustain; 1,800 gets there a bit slower without tanking energy or training.
+- **Protein:** ~140g/day (~1g per lb of goal weight) — the single most important number, protects the 113 lb of lean mass.
+- **Carbs/fat:** ~160g carbs (timed around training), ~60g fat — don't chase these as hard as protein and total calories.
+- **Steps:** 8,000–10,000/day. The 5:30am walk banks ~3,000–3,500 before breakfast.
+- **Water:** ~2.5–3 L/day.
 
 ## Weekly Schedule
+
+Same weekly rhythm, gym at 6:30pm. Changes from the last version: heavier top sets with progression, a short conditioning finisher Tue/Thu, pull-up work kept front and center.
 
 | Day | Focus |
 |---|---|
@@ -404,8 +403,10 @@ Your Visual Workout Guide has all of this with demo videos too.
 | Wednesday | Rest / active recovery |
 | Thursday | Legs (heavy) |
 | Friday | Mat Pilates |
-| Saturday | Legs (moderate) + tennis 10am–1pm |
-| Sunday | Tennis match |$$
+| Saturday | Legs (moderate) — second leg day |
+| Sunday | Tennis match |
+
+**Daily:** Morning walk 30 min (5:30am; 4:30am on 7:30-meeting days).$$
 where section_key = 'overview';
 
 update gym_sections set
@@ -417,9 +418,13 @@ update gym_sections set
 | Incline DB Press | 3 | 8–10 |
 | Seated DB Shoulder Press | 3 | 8–10 |
 | Lateral Raises | 3 | 12–15 |
-| Chest Fly | 3 | 12–15 |
-| Tricep Pushdown | 3 | 12–15 |
-| Overhead Extension | 3 | To failure |$$
+| Cable/Machine Chest Fly | 3 | 12–15 |
+| Tricep Rope Pushdown | 3 | 12–15 |
+| Overhead Extension | 3 | To failure |
+
+Top set first — heavier than before.
+
+**Progression:** when you hit the top of the rep range on every set, add 2.5–5 lb next week.$$
 where section_key = 'monday';
 
 update gym_sections set
@@ -427,27 +432,28 @@ update gym_sections set
   subtitle = 'Back / Biceps',
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
-| Dead Hang | 3 | To failure |
-| Band-Assisted Pull-Ups | 4 | 5–8 |
-| Negative Pull-Ups | 3 | 5 |
-| Lat Pulldown | 3 | 8–10 |
+| Dead Hang | 3 | To failure (build toward 40s) |
+| Band-Assisted Pull-Up | 4 | 5–8 (thinner band as you get stronger) |
+| Negative Pull-Up | 3 | 5 (5-second lower) |
+| Close-Grip Lat Pulldown | 3 | 8–10 |
 | Seated Cable Row | 3 | 10–12 |
 | Single-Arm DB Row | 3 | 10 per side |
 | Face Pulls | 3 | 15 |
-| DB Curls | 3 | 10–12 |
-| Hammer Curls | 3 | To failure |
+| DB Bicep Curl | 3 | 10–12 |
+| Hammer Curl | 3 | To failure |
 
-**Finisher:** 10 min incline treadmill walk (12% incline @ 3 mph)$$
+**Finisher:** 10 min incline treadmill walk, 12% grade, 3 mph.$$
 where section_key = 'tuesday';
 
 update gym_sections set
   title = 'Wednesday — Rest / Active Recovery',
   subtitle = 'No Gym',
-  content = $$No gym today.
+  content = $$No gym session.
 
-- Morning walk
-- Steps
-- Optional stretching$$
+- Morning walk and daily steps only
+- Stretching if you want it
+
+Replaces the old Wednesday Pilates slot (moved to Friday) — keeps a recovery day between Pull and heavy Legs.$$
 where section_key = 'wednesday';
 
 update gym_sections set
@@ -455,14 +461,15 @@ update gym_sections set
   subtitle = null,
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
-| Squat | 4 | 6–8 |
+| Squat | 4 | 6–8 (top set heavy) |
 | Romanian Deadlift | 4 | 8–10 |
 | Hip Thrust | 3 | 10–12 |
 | Walking Lunges | 3 | 10 per leg |
 | Leg Press or Bulgarian Split Squat | 3 | 10–12 |
 | Standing Calf Raise | 3 | 15–20 |
+| Back Extensions | 3 | 12–15 |
 
-**Finisher:** 8 rounds — 30 sec bike/rower sprint, 30 sec easy$$
+**Finisher:** 8 rounds — 30 sec bike or rower sprint, 30 sec easy.$$
 where section_key = 'thursday';
 
 update gym_sections set
@@ -475,27 +482,88 @@ update gym_sections set
 | Single-Leg Stretch | 3 | 10 per side |
 | Plank | 3 | 30–45 sec hold |
 | Side Plank | 2 | 20–30 sec per side |
-| Bird Dog | 3 | 8 per side |$$
+| Bird Dog | 3 | 8 per side |
+
+Full circuit, moved from Wednesday. The old Friday light-upper day is dropped.$$
 where section_key = 'friday';
 
 update gym_sections set
-  title = 'Saturday — Legs (Moderate) + Tennis',
-  subtitle = null,
+  title = 'Saturday — Legs (Moderate)',
+  subtitle = '+ Tennis, 10am–1pm',
   content = $$| Exercise | Sets | Reps / Target |
 |---|---|---|
 | Goblet Squat | 3 | 12–15 |
 | Glute Bridge | 3 | 15 |
 | Step-Ups | 3 | 10 per leg |
 | Standing Calf Raise | 2 | 15–20 |
+| Back Extensions | 3 | 12–15 |
 
-Plus tennis, 10am–1pm.$$
+This is a real leg day now, not optional — two leg days (Thu heavy + Sat moderate) against two upper days (Mon Push + Tue Pull).
+
+Plus tennis, 10am–1pm. If the week truly beat you up, one skipped Saturday won't undo anything — just don't make it a habit.$$
 where section_key = 'saturday';
 
 update gym_sections set
   title = 'Sunday — Tennis Match',
   subtitle = 'Cardio Day',
-  content = $$Cardio day — tennis match. Warm up and stretch after.$$
+  content = $$Cardio day. Warm up properly, cool down and stretch after.$$
 where section_key = 'sunday';
+
+update gym_sections set
+  content = $$- Finishers are short on purpose — they add burn without wrecking recovery. Don't extend them.
+- If a lift stalls 2 weeks in a row, check sleep and protein before changing the exercise.
+- Weigh in 3–4 mornings/week (after bathroom, before food) and judge by the weekly average, not single days.
+- Re-scan in 8–12 weeks to confirm fat mass is dropping and lean mass is holding.$$
+where section_key = 'rules';
+
+update gym_sections set
+  content = $$Structure: 3 meals + 1 snack. Protein at every meal (~35–45g each). Carbs heaviest at lunch and the pre/post-workout window. Cook once, eat twice where possible.
+
+## Breakfast (pick one, ~450 kcal / ~35g protein)
+
+- Greek yogurt bowl: 1 cup nonfat Greek yogurt, 1 scoop whey stirred in, berries, 1 tbsp chia.
+- Egg plate: 2 eggs + 3 egg whites scrambled, turkey sausage, 1 slice whole-grain toast, fruit.
+- Protein oats: ½ cup oats cooked with 1 scoop whey, peanut butter (1 tbsp), banana half.
+
+## Lunch (pick one, ~550 kcal / ~45g protein)
+
+- Chicken power bowl: 5 oz grilled chicken, 1 cup rice, black beans ½ cup, corn, salsa, light cheese, greens.
+- Salmon plate: 5 oz salmon, small sweet potato, green beans or asparagus.
+- Turkey wrap + side salad: whole-grain wrap, 5 oz deli turkey or leftover chicken, cheese, veggies, mustard/light mayo; salad with light dressing.
+- Leftovers from dinner (cook double).
+
+## Pre-Workout Snack (~150–200 kcal)
+
+Rice cakes + small banana, or a protein shake, or Greek yogurt cup. Eat 60–90 min before the 6:30pm gym session.
+
+## Dinner (pick one, ~600 kcal / ~45g protein)
+
+- Lean beef & veg: 5 oz sirloin or 93% lean ground beef, 1 cup rice or roasted potatoes, big veg side.
+- Chicken stir-fry: 5–6 oz chicken, frozen stir-fry veg, 1 cup jasmine rice, light soy/garlic sauce.
+- Shrimp or fish tacos: corn tortillas, cabbage slaw, light chipotle yogurt sauce, side of beans.
+- Chicken soup/stew night: chicken, potatoes, carrots, celery — easy to meal-prep for 3 days.
+
+## Sample Day (All-In)
+
+- 5:30am: warm lemon-ginger water → walk
+- Breakfast: Greek yogurt bowl (~450 kcal, 38g protein)
+- Lunch: Chicken power bowl (~550 kcal, 46g protein)
+- Snack: protein shake + banana (~200 kcal, 25g protein)
+- Dinner: Chicken stir-fry (~600 kcal, 45g protein)
+- Total: ~1,800 kcal, ~154g protein$$
+where section_key = 'meal_plan';
+
+update gym_sections set
+  content = $$- Hit protein first, every meal. If the day goes sideways, calories matter more than perfection.
+- Restaurant/potluck days: fill half the plate with protein + veg first, enjoy some of the rest, don't "make up for it" the next day.
+- One flexible meal per week, planned (date night counts) — not a cheat day, just a meal.
+- Sunday 20-min prep: cook chicken, rice, and one big pot meal; wash greens; portion snacks. This is what makes the week run itself.
+- Alcohol: keep it occasional — it stalls fat loss more than the calories suggest (sleep + appetite).
+
+## Grocery Staples
+
+Chicken breast, salmon, lean ground beef/sirloin, shrimp, eggs + egg whites, nonfat Greek yogurt, whey protein, rice, oats, sweet potatoes, corn tortillas, black beans, berries, bananas, salad greens, frozen stir-fry veg, chia seeds, salsa, light dressings.$$
+where section_key = 'nutrition_habits';
 
 -- ---------- 5-Year Plan: restructure to 7 domains + confirmed numbers ----------
 -- UPDATE (not INSERT) so this is safe to re-run against a database that
@@ -803,3 +871,81 @@ create table if not exists investing_briefs (
   sources jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now()
 );
+
+-- ---------- Travel: wishlist destinations with photos ----------
+-- All added as status = 'want'. Photos are real Wikimedia Commons files,
+-- hotlinked via Commons' Special:FilePath redirect (stable, no
+-- hash-guessing involved). travel_spots has no unique constraint on
+-- `place`, so each insert is guarded with a "not exists" check.
+
+insert into travel_spots (place, status, image_url)
+select 'Costa Rica', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/CostaRica_ManuelAntonioNationalPark_EspadillaSur_Pano_(pixinn.net).jpg'
+where not exists (select 1 from travel_spots where place = 'Costa Rica');
+
+insert into travel_spots (place, status, image_url)
+select 'Saint Lucia', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/PetitPiton.JPG'
+where not exists (select 1 from travel_spots where place = 'Saint Lucia');
+
+insert into travel_spots (place, status, image_url)
+select 'U.S. Virgin Islands', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/St_John_Trunk_Bay_3.jpg'
+where not exists (select 1 from travel_spots where place = 'U.S. Virgin Islands');
+
+insert into travel_spots (place, status, image_url)
+select 'Banff, Canada', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/1_lake_louise_pano_2019.jpg'
+where not exists (select 1 from travel_spots where place = 'Banff, Canada');
+
+insert into travel_spots (place, status, image_url)
+select 'Toronto, Canada', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Toronto_Skyline.jpg'
+where not exists (select 1 from travel_spots where place = 'Toronto, Canada');
+
+insert into travel_spots (place, status, image_url)
+select 'Mexico City', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Zocalo_cathedral.jpg'
+where not exists (select 1 from travel_spots where place = 'Mexico City');
+
+insert into travel_spots (place, status, image_url)
+select 'Guatemala', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Volcan_de_Agua,_Antigua_(4137249125).jpg'
+where not exists (select 1 from travel_spots where place = 'Guatemala');
+
+insert into travel_spots (place, status, image_url)
+select 'Turkey', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Hot_air_balloons_over_Cappadocia_1.jpg'
+where not exists (select 1 from travel_spots where place = 'Turkey');
+
+insert into travel_spots (place, status, image_url)
+select 'Dubai', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Burj_Dubai_001.jpg'
+where not exists (select 1 from travel_spots where place = 'Dubai');
+
+insert into travel_spots (place, status, image_url)
+select 'London', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Clock_Tower_-_Palace_of_Westminster,_London_-_September_2006.jpg'
+where not exists (select 1 from travel_spots where place = 'London');
+
+insert into travel_spots (place, status, image_url)
+select 'Paris', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Tour_Eiffel_Wikimedia_Commons.jpg'
+where not exists (select 1 from travel_spots where place = 'Paris');
+
+insert into travel_spots (place, status, image_url)
+select 'Spain', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Sagrada_Familia_02.jpg'
+where not exists (select 1 from travel_spots where place = 'Spain');
+
+insert into travel_spots (place, status, image_url)
+select 'Italy', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_di_Roma_panoramic.jpg'
+where not exists (select 1 from travel_spots where place = 'Italy');
+
+insert into travel_spots (place, status, image_url)
+select 'Colorado (US)', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Moraine_Park_Valley,_Rocky_Mountain_National_Park.jpg'
+where not exists (select 1 from travel_spots where place = 'Colorado (US)');
+
+insert into travel_spots (place, status, image_url)
+select 'Brazil', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Christ_the_Redeemer_-_Cristo_Redentor.jpg'
+where not exists (select 1 from travel_spots where place = 'Brazil');
+
+insert into travel_spots (place, status, image_url)
+select 'Utah', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Delicate_Arch_in_Arches_NP_1.jpg'
+where not exists (select 1 from travel_spots where place = 'Utah');
+
+insert into travel_spots (place, status, image_url)
+select 'Oregon', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Multnomah_Falls_on_2_August_2012.jpg'
+where not exists (select 1 from travel_spots where place = 'Oregon');
+
+insert into travel_spots (place, status, image_url)
+select 'Hawaii', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_(2024)-L1004709.jpg'
+where not exists (select 1 from travel_spots where place = 'Hawaii');

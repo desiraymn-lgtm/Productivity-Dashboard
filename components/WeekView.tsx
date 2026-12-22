@@ -2,23 +2,9 @@
 
 import { useState } from 'react';
 import { toggleHabitLogDate } from '@/app/actions';
-import { currentLocalDate, toDateKey } from '@/lib/dates';
+import { currentWeekDays } from '@/lib/dates';
+import { habitColorVar } from '@/lib/habitColors';
 import type { HabitWithStreak } from '@/lib/types';
-
-function lastNDays(n: number): { key: string; label: string; isToday: boolean }[] {
-  const days: { key: string; label: string; isToday: boolean }[] = [];
-  const today = currentLocalDate();
-  for (let i = n - 1; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    days.push({
-      key: toDateKey(d),
-      label: d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }),
-      isToday: i === 0,
-    });
-  }
-  return days;
-}
 
 export default function WeekView({
   habits,
@@ -27,7 +13,7 @@ export default function WeekView({
   habits: HabitWithStreak[];
   logsByHabit: Record<number, string[]>;
 }) {
-  const days = lastNDays(7);
+  const days = currentWeekDays();
   const [localLogs, setLocalLogs] = useState<Record<number, Set<string>>>(() =>
     Object.fromEntries(habits.map((h) => [h.id, new Set(logsByHabit[h.id] ?? [])]))
   );
@@ -65,26 +51,31 @@ export default function WeekView({
           </tr>
         </thead>
         <tbody>
-          {habits.map((habit) => (
-            <tr key={habit.id}>
-              <td className="week-grid-habit-col">{habit.name}</td>
-              {days.map((day) => {
-                const done = isDone(habit.id, day.key);
-                return (
-                  <td key={day.key}>
-                    <button
-                      type="button"
-                      className={`week-cell${done ? ' is-checked' : ''}${day.isToday ? ' is-today' : ''}`}
-                      aria-label={`${habit.name} — ${day.label}`}
-                      onClick={() => handleToggle(habit.id, day.key)}
-                    >
-                      {done ? '✓' : ''}
-                    </button>
-                  </td>
-                );
-              })}
-            </tr>
-          ))}
+          {habits.map((habit, i) => {
+            const color = habitColorVar(i);
+            return (
+              <tr key={habit.id}>
+                <td className="week-grid-habit-col">
+                  <span className="habit-dot" style={{ background: color }} aria-hidden="true" />
+                  {habit.name}
+                </td>
+                {days.map((day) => {
+                  const done = isDone(habit.id, day.key);
+                  return (
+                    <td key={day.key}>
+                      <button
+                        type="button"
+                        className={`habit-week-dot${done ? ' is-done' : ''}${day.isToday ? ' is-today' : ''}`}
+                        style={done ? { background: color, borderColor: color } : undefined}
+                        aria-label={`${habit.name} — ${day.label}`}
+                        onClick={() => handleToggle(habit.id, day.key)}
+                      />
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

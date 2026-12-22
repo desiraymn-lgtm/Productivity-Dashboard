@@ -1,12 +1,18 @@
 import { deleteNote } from '@/app/actions';
 import AddNoteForm from './AddNoteForm';
+import { NoteIcon } from './icons';
 import type { Note } from '@/lib/types';
 
 export default function QuickNotes({ notes }: { notes: Note[] }) {
   return (
     <section className="card">
       <div className="card-head">
-        <h2>Notes</h2>
+        <span className="card-head-label">
+          <span className="card-icon">
+            <NoteIcon />
+          </span>
+          <h2>Notes</h2>
+        </span>
         <span className="tally">{notes.length} kept</span>
       </div>
 

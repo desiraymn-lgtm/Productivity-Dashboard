@@ -13,7 +13,7 @@ export default async function VendingPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>Vending Business</h1>
-        <p>Your 30-Day Plan to launch a vending machine — practice for the bigger acquisition ahead.</p>
+        <p>Your 30-Day Plan. Tap a section to expand it.</p>
       </div>
       <div className="plan-timeline">
         {sections.map((section) => (

@@ -27,7 +27,7 @@ export default async function DailyTrackerPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>Daily Tracker</h1>
-        <p>Bible, book, gym, vitamins — check them off as you go, or zoom out to see the week or month.</p>
+        <p>Check off today, or zoom out to the week or month.</p>
       </div>
       <DailyViews habits={habitsWithStreak} logsByHabit={Object.fromEntries(logsByHabit)} />
     </div>

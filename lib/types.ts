@@ -56,15 +56,6 @@ export type PlanSection = {
   updated_at: string;
 };
 
-export type VisionKind = 'text' | 'image';
-
-export type VisionItem = {
-  id: number;
-  kind: VisionKind;
-  content: string;
-  created_at: string;
-};
-
 export type TiktokStatus = 'idea' | 'planned' | 'posted';
 
 export type TiktokIdea = {
@@ -138,19 +129,6 @@ export type RecurringBill = {
   name: string;
   amount: string;
   due_day: number | null;
-  created_at: string;
-};
-
-export type RewardStatus = 'wishlist' | 'earned';
-
-export type Reward = {
-  id: number;
-  title: string;
-  description: string | null;
-  cost: string | null;
-  goal_note: string | null;
-  image_url: string | null;
-  status: RewardStatus;
   created_at: string;
 };
 

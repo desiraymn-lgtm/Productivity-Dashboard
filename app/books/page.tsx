@@ -17,7 +17,7 @@ export default async function BooksPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>Books</h1>
-        <p>Track what you're reading, what's next, and what you finished.</p>
+        <p>What you're reading, what's next, what's finished.</p>
       </div>
       <AddBookForm />
       <BookGrid books={books} />

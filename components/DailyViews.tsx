@@ -33,7 +33,7 @@ export default function DailyViews({
         ))}
       </div>
 
-      {view === 'day' && <DailyChecklist habits={habits} />}
+      {view === 'day' && <DailyChecklist habits={habits} logsByHabit={logsByHabit} />}
       {view === 'week' && <WeekView habits={habits} logsByHabit={logsByHabit} />}
       {view === 'month' && <MonthView habits={habits} logsByHabit={logsByHabit} />}
     </>

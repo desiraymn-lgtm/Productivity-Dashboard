@@ -172,22 +172,6 @@ export async function updateVendingSection(sectionKey: string, formData: FormDat
   revalidatePath('/vending');
 }
 
-// ---------- Vision board ----------
-
-export async function addVisionItem(formData: FormData) {
-  const kind = String(formData.get('kind') || 'text');
-  const content = String(formData.get('content') || '').trim();
-  if (!content) return;
-
-  await sql`insert into vision_items (kind, content) values (${kind}, ${content})`;
-  revalidatePath('/vision-board');
-}
-
-export async function deleteVisionItem(id: number) {
-  await sql`delete from vision_items where id = ${id}`;
-  revalidatePath('/vision-board');
-}
-
 // ---------- TikTok plan ----------
 
 export async function updateTiktokVision(formData: FormData) {
@@ -336,34 +320,6 @@ export async function addRecurringBill(formData: FormData) {
 export async function deleteRecurringBill(id: number) {
   await sql`delete from recurring_bills where id = ${id}`;
   revalidatePath('/budget');
-}
-
-// ---------- Rewards ----------
-
-export async function addReward(formData: FormData) {
-  const title = String(formData.get('title') || '').trim();
-  if (!title) return;
-  const description = optional(formData, 'description');
-  const cost = formData.get('cost') ? numeric(formData, 'cost') : null;
-  const goalNote = optional(formData, 'goalNote');
-  const imageUrl = optional(formData, 'imageUrl');
-
-  await sql`
-    insert into rewards (title, description, cost, goal_note, image_url)
-    values (${title}, ${description}, ${cost}, ${goalNote}, ${imageUrl})
-  `;
-  revalidatePath('/rewards');
-}
-
-export async function toggleRewardStatus(id: number, currentStatus: string) {
-  const next = currentStatus === 'earned' ? 'wishlist' : 'earned';
-  await sql`update rewards set status = ${next} where id = ${id}`;
-  revalidatePath('/rewards');
-}
-
-export async function deleteReward(id: number) {
-  await sql`delete from rewards where id = ${id}`;
-  revalidatePath('/rewards');
 }
 
 // ---------- Goals ----------

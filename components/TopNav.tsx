@@ -4,20 +4,19 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const LINKS = [
-  { href: '/', label: 'Today' },
+  { href: '/', label: 'Home' },
+  { href: '/today', label: 'Today' },
   { href: '/daily', label: 'Daily Tracker' },
+  { href: '/budget', label: 'Budget' },
+  { href: '/investing', label: 'Investing' },
+  { href: '/five-year-plan', label: '5-Year Plan' },
   { href: '/gym', label: 'Gym' },
   { href: '/books', label: 'Books' },
-  { href: '/five-year-plan', label: '5-Year Plan' },
-  { href: '/vision-board', label: 'Vision Board' },
   { href: '/goals', label: 'Goals' },
   { href: '/travel', label: 'Travel' },
   { href: '/tiktok', label: 'TikTok Plan' },
   { href: '/business', label: 'Business' },
   { href: '/vending', label: 'Vending' },
-  { href: '/budget', label: 'Budget' },
-  { href: '/investing', label: 'Investing' },
-  { href: '/rewards', label: 'Rewards' },
 ];
 
 export default function TopNav() {

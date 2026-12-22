@@ -21,6 +21,28 @@ export function currentLocalDate(timeZone: string = APP_TIMEZONE): Date {
   return new Date(year, month - 1, day);
 }
 
+export type WeekDay = { key: string; label: string; isToday: boolean };
+
+/** Monday-start calendar week containing today, as narrow weekday labels (M T W T F S S). */
+export function currentWeekDays(timeZone: string = APP_TIMEZONE): WeekDay[] {
+  const today = currentLocalDate(timeZone);
+  const todayKey = toDateKey(today);
+  const dayOfWeek = today.getDay(); // 0 = Sunday … 6 = Saturday
+  const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+
+  const monday = new Date(today);
+  monday.setDate(monday.getDate() + mondayOffset);
+
+  const days: WeekDay[] = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(d.getDate() + i);
+    const key = toDateKey(d);
+    days.push({ key, label: d.toLocaleDateString('en-US', { weekday: 'narrow' }), isToday: key === todayKey });
+  }
+  return days;
+}
+
 export function toDateKey(date: Date): string {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');

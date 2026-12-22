@@ -16,7 +16,7 @@ export default async function FiveYearPlanPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>5-Year Plan</h1>
-        <p>Your vision, broken down year by year. Edit any section and save it in place.</p>
+        <p>Your vision, year by year. Tap a section to expand it.</p>
       </div>
       {vision && <PlanSectionEditor section={vision} />}
       <div className="plan-timeline">

@@ -60,7 +60,7 @@ export default async function BudgetPage() {
     <div className="page-wrap">
       <div className="page-head">
         <h1>Budget</h1>
-        <p>Net worth snapshots, paychecks, and recurring bills — modeled on your own tracker.</p>
+        <p>Net worth, paychecks, and recurring bills.</p>
       </div>
 
       <SnapshotSummary accounts={accounts} latestBalances={latestBalances} latestDate={latestDate} />
