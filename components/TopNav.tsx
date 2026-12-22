@@ -8,6 +8,7 @@ const LINKS = [
   { href: '/today', label: 'Today' },
   { href: '/daily', label: 'Daily Tracker' },
   { href: '/budget', label: 'Budget' },
+  { href: '/investing', label: 'Investing' },
   { href: '/five-year-plan', label: '5-Year Plan' },
   { href: '/gym', label: 'Gym' },
   { href: '/books', label: 'Books' },

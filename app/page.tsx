@@ -45,6 +45,12 @@ export default async function HomePage() {
     sql`select count(*) as total from plan_sections where section_key <> 'vision'`,
   ]);
 
+  // Separate and fault-tolerant so Home still loads if the Investing tables
+  // haven't been created in the database yet.
+  const holdingsCount = await sql`select count(*) as total from investment_holdings`
+    .then((rows) => Number(rows[0]?.total ?? 0))
+    .catch(() => null);
+
   const dateLabel = currentLocalDate().toLocaleDateString('en-US', {
     weekday: 'long',
     month: 'long',
@@ -71,6 +77,15 @@ export default async function HomePage() {
       label: 'Budget',
       stat: netWorth != null ? formatCurrency(netWorth) : 'No snapshot yet',
       sub: 'Net worth, paychecks & Coast FI',
+    },
+    {
+      href: '/investing',
+      label: 'Investing',
+      stat:
+        holdingsCount == null
+          ? 'Set up tables to start'
+          : `${holdingsCount} holding${holdingsCount === 1 ? '' : 's'} tracked`,
+      sub: 'Brokerage, Roth IRA, crypto & IPO watch',
     },
     {
       href: '/five-year-plan',
