@@ -15,12 +15,10 @@ export default async function HomePage() {
     [netWorthRow],
     [bookRow],
     [goalRow],
-    [travelRow],
     [tiktokRow],
     [businessRow],
     [gymRow],
     [vendingRow],
-    [planRow],
   ] = await Promise.all([
     sql`select count(*) filter (where status = 'open') as open, count(*) as total from tasks`,
     sql`
@@ -37,12 +35,10 @@ export default async function HomePage() {
     `,
     sql`select count(*) filter (where status = 'reading') as reading, count(*) as total from books`,
     sql`select count(*) filter (where status = 'active') as active, count(*) as total from goals`,
-    sql`select count(*) filter (where status = 'been') as been, count(*) as total from travel_spots`,
     sql`select count(*) as total from tiktok_ideas`,
     sql`select count(*) as total from business_prospects`,
     sql`select to_char(max(updated_at), 'YYYY-MM-DD"T"HH24:MI:SS') as updated_at from gym_sections`,
     sql`select to_char(max(updated_at), 'YYYY-MM-DD"T"HH24:MI:SS') as updated_at from vending_sections`,
-    sql`select count(*) as total from plan_sections where section_key <> 'vision'`,
   ]);
 
   const dateLabel = currentLocalDate().toLocaleDateString('en-US', {
@@ -73,12 +69,6 @@ export default async function HomePage() {
       sub: 'Net worth, paychecks & Coast FI',
     },
     {
-      href: '/five-year-plan',
-      label: '5-Year Plan',
-      stat: `${planRow.total} domain${planRow.total === '1' ? '' : 's'} mapped`,
-      sub: 'The long view, broken into years',
-    },
-    {
       href: '/gym',
       label: 'Gym',
       stat: 'Fat-loss plan',
@@ -95,12 +85,6 @@ export default async function HomePage() {
       label: 'Goals',
       stat: `${goalRow.active} active`,
       sub: `${goalRow.total} tracked overall`,
-    },
-    {
-      href: '/travel',
-      label: 'Travel',
-      stat: `${travelRow.been} visited`,
-      sub: `${travelRow.total} on the list`,
     },
     {
       href: '/tiktok',

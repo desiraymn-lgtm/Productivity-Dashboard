@@ -139,17 +139,6 @@ export async function updateBookNotes(id: number, formData: FormData) {
   revalidatePath('/books');
 }
 
-// ---------- 5-Year Plan ----------
-
-export async function updatePlanSection(sectionKey: string, formData: FormData) {
-  const content = String(formData.get('content') || '');
-  await sql`
-    update plan_sections set content = ${content}, updated_at = now()
-    where section_key = ${sectionKey}
-  `;
-  revalidatePath('/five-year-plan');
-}
-
 // ---------- Gym ----------
 
 export async function updateGymSection(sectionKey: string, formData: FormData) {
@@ -362,34 +351,6 @@ export async function markGoalAchieved(id: number, formData: FormData) {
 export async function deleteGoal(id: number) {
   await sql`delete from goals where id = ${id}`;
   revalidatePath('/goals');
-}
-
-// ---------- Travel ----------
-
-export async function addTravelSpot(formData: FormData) {
-  const place = String(formData.get('place') || '').trim();
-  if (!place) return;
-  const status = String(formData.get('status') || 'want');
-  const notes = optional(formData, 'notes');
-  const imageUrl = optional(formData, 'imageUrl');
-
-  await sql`
-    insert into travel_spots (place, status, notes, image_url)
-    values (${place}, ${status}, ${notes}, ${imageUrl})
-  `;
-  revalidatePath('/travel');
-}
-
-export async function toggleTravelStatus(id: number, currentStatus: string) {
-  const next = currentStatus === 'been' ? 'want' : 'been';
-  const visitedDate = next === 'been' ? currentDateKey() : null;
-  await sql`update travel_spots set status = ${next}, visited_date = ${visitedDate} where id = ${id}`;
-  revalidatePath('/travel');
-}
-
-export async function deleteTravelSpot(id: number) {
-  await sql`delete from travel_spots where id = ${id}`;
-  revalidatePath('/travel');
 }
 
 // ---------- Coast FI ----------

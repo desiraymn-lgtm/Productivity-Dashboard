@@ -46,16 +46,6 @@ export type Book = {
   created_at: string;
 };
 
-export type PlanSection = {
-  id: number;
-  section_key: string;
-  title: string;
-  subtitle: string | null;
-  content: string;
-  sort_order: number;
-  updated_at: string;
-};
-
 export type TiktokStatus = 'idea' | 'planned' | 'posted';
 
 export type TiktokIdea = {
@@ -195,17 +185,5 @@ export type CoastFiMonthlyEntry = {
   roth_contribution_made: boolean | null;
   roth_contribution_amount: string | null;
   combined_balance: string | null;
-  created_at: string;
-};
-
-export type TravelStatus = 'want' | 'been';
-
-export type TravelSpot = {
-  id: number;
-  place: string;
-  status: TravelStatus;
-  notes: string | null;
-  image_url: string | null;
-  visited_date: string | null;
   created_at: string;
 };
