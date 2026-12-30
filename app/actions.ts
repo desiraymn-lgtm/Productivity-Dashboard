@@ -186,18 +186,23 @@ export async function toggleVendingChecklistItem(sectionKey: string, lineIndex: 
 
 // ---------- TikTok plan ----------
 
-export async function updateTiktokVision(formData: FormData) {
+export async function updateTiktokSection(sectionKey: string, formData: FormData) {
   const content = String(formData.get('content') || '');
-  await sql`update tiktok_vision set content = ${content}, updated_at = now() where id = 1`;
+  await sql`
+    update tiktok_sections set content = ${content}, updated_at = now()
+    where section_key = ${sectionKey}
+  `;
   revalidatePath('/tiktok');
 }
 
-export async function toggleTiktokVisionChecklistItem(lineIndex: number) {
-  const [row] = (await sql`select content from tiktok_vision where id = 1`) as { content: string }[];
+export async function toggleTiktokChecklistItem(sectionKey: string, lineIndex: number) {
+  const [row] = (await sql`select content from tiktok_sections where section_key = ${sectionKey}`) as {
+    content: string;
+  }[];
   const nextContent = row && toggleChecklistLine(row.content, lineIndex);
   if (nextContent == null) return;
 
-  await sql`update tiktok_vision set content = ${nextContent}, updated_at = now() where id = 1`;
+  await sql`update tiktok_sections set content = ${nextContent}, updated_at = now() where section_key = ${sectionKey}`;
   revalidatePath('/tiktok');
 }
 

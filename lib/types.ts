@@ -56,12 +56,6 @@ export type TiktokIdea = {
   created_at: string;
 };
 
-export type TiktokVision = {
-  id: number;
-  content: string;
-  updated_at: string;
-};
-
 export type ProspectStage = 'researching' | 'contacted' | 'reviewing' | 'passed';
 
 export type BusinessProspect = {
@@ -157,6 +151,16 @@ export type GymSection = {
 };
 
 export type VendingSection = {
+  id: number;
+  section_key: string;
+  title: string;
+  subtitle: string | null;
+  content: string;
+  sort_order: number;
+  updated_at: string;
+};
+
+export type TiktokSection = {
   id: number;
   section_key: string;
   title: string;

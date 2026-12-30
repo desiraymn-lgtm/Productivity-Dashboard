@@ -3,7 +3,13 @@
 import { useRef } from 'react';
 import { addTiktokIdea } from '@/app/actions';
 
-const PILLARS = ['Life Journey Series', 'Side Plot Saturdays', 'Style/Lifestyle'];
+const PILLARS = [
+  'Dressed to Desk',
+  'The Desk Diva Diaries',
+  '5 Till ATE',
+  'Side Plot Saturdays',
+  'Brown Girl Blueprint',
+];
 
 export default function AddTiktokForm() {
   const formRef = useRef<HTMLFormElement>(null);

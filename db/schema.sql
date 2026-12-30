@@ -897,3 +897,133 @@ where not exists (select 1 from travel_spots where place = 'Oregon');
 insert into travel_spots (place, status, image_url)
 select 'Hawaii', 'want', 'https://commons.wikimedia.org/wiki/Special:FilePath/Waikiki_Beach_(2024)-L1004709.jpg'
 where not exists (select 1 from travel_spots where place = 'Hawaii');
+
+-- ---------- TikTok: "27 & In Progress" brand/content plan (editable sections) ----------
+-- Replaces the old single tiktok_vision blob with the same
+-- section-card pattern as gym_sections/vending_sections, since this plan
+-- is now big enough to need its own collapsible cards.
+
+create table if not exists tiktok_sections (
+  id serial primary key,
+  section_key text not null unique,
+  title text not null,
+  subtitle text,
+  content text not null default '',
+  sort_order integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+insert into tiktok_sections (section_key, title, subtitle, sort_order) values
+  ('brand', 'Brand Overview', '27 & In Progress', 0),
+  ('series', 'Content Series', null, 1),
+  ('rhythm', 'Weekly Posting Rhythm', null, 2),
+  ('gear', 'Gear & Editing', null, 3),
+  ('travel', 'Business Trips & China Content', null, 4),
+  ('privacy', 'Privacy & Safety Checklist', null, 5),
+  ('launch', 'Launch Checklist', null, 6)
+on conflict (section_key) do nothing;
+
+update tiktok_sections set
+  content = $$**27 & In Progress** is a lifestyle page about a young project manager in Houston living fully every day of the week, not just on weekends. It's built from four recurring series: work style, weeknights, Saturdays, and advice.
+
+- **Platforms:** TikTok, Instagram Reels and carousels, and YouTube
+- **Brand thread:** every series exit uses a number tied to making the most of your time (40 hours, 120 hours, 52 Saturdays)
+- **Brand slogans:** "Figuring it out, fabulously." · "Not finished. Just getting started." · "A work in progress with great outfits."
+- **Goal:** grow an audience on TikTok and Instagram and turn it into income through brand deals$$
+where section_key = 'brand';
+
+update tiktok_sections set
+  content = $$Five series cover the whole week, and each one opens and closes with the same lines every episode so viewers recognize it fast.
+
+| Series | What it covers | Intro | Exit |
+|---|---|---|---|
+| Dressed to Desk | Office OOTDs, fit checks, what's in my bag | "Fit check before the desk check. It's Dressed to Desk." | "40 hours a week in the office, and I'm looking good for every one." |
+| The Desk Diva Diaries ♡ | Day in the life of a project manager: commute, lunch, clocking out | "Coffee's hot, the calendar's full, and so is my confidence. Welcome back to the Desk Diva Diaries." | Same as Dressed to Desk |
+| 5 Till ATE | After-work outfits and weeknight activities | "Clocked out at 5, but the day's still alive. It's 5 Till ATE, weeknight living." | "120 hours in a work week, and I'm not wasting the good ones." |
+| Side Plot Saturdays | One new activity around Houston each Saturday, numbered as episodes | "Main plot's on pause. It's Side Plot Saturday." | "52 Saturdays a year, and I'm making every one a new episode." |
+| Brown Girl Blueprint | Advice and coaching | Not written yet | Not written yet |
+
+**Slogans to use in captions and on-screen text:**
+
+- **Dressed to Desk:** "Corporate, but make it cute." · "Managing projects and serving looks."
+- **5 Till ATE:** "Don't save the slay for Saturday." · "Weekday, but make it a weekend."
+- **Side Plot Saturdays:** "Not the main plot, but definitely the best part." · "Saturdays are for side quests."
+
+**Episode formats:**
+
+- **Dressed to Desk:** hook, outfit piece by piece with where it's from, why it works, then "Would you wear this to your office?"
+- **Desk Diva Diaries:** morning routine, commute, a vague work snapshot, lunch, clock hits 5, then a transition into 5 Till ATE.
+- **5 Till ATE:** clock-out moment, outfit switch-up, tonight's plan, the activity, then the exit line.
+- **Side Plot Saturdays:** name the activity, quick fit check, honest reactions including the fails, rating out of 10 plus cost, then tease next week.$$
+where section_key = 'series';
+
+update tiktok_sections set
+  content = $$The target is 4 to 6 posts a week, filmed in batches and cross-posted to Instagram Reels.
+
+| Day | Series | Posts |
+|---|---|---|
+| Weekday mornings | Dressed to Desk or Desk Diva Diaries | 2–3 |
+| Weekday evenings | 5 Till ATE (gym or Pilates nights count) | 1–2 |
+| Saturday or Sunday | Side Plot Saturdays | 1 |
+
+On Instagram, add carousels for outfit breakdowns and "Houston side plots" roundups.$$
+where section_key = 'rhythm';
+
+update tiktok_sections set
+  content = $$The current kit handles vlogging well; the main upgrade is a camera with a bigger sensor for outfit and sit-down shots.
+
+| Gear | Use it for | Status |
+|---|---|---|
+| DJI Osmo Pocket 3 | Walking shots, travel, Side Plot Saturdays | Own |
+| Canon G7X Mark II | Backup camera, quick clips | Own |
+| DJI mic | Voiceovers and talking to camera | Own |
+| Sony ZV-E10 + 16–50mm lens | Outfits, Dressed to Desk, tripod shots | Considering (pawn shop, about $525; aim for $475–500) |
+| LED light or soft panel | Get-ready and indoor videos | To buy ($40–80) |
+| Fast prime lens (Sony 11mm f/1.8 or Sigma 16mm f/1.4) | Blurry background | Later |
+
+**Editing skills to learn first:** trimming clips to 1–3 seconds, recording voiceovers, adding and checking captions, music at 10–20% volume, and cut-on-movement transitions. Pick one app (CapCut, InShot or Edits) and stick with it.
+
+**Shooting habits:** film vertically, hold each clip a few seconds longer than needed, and grab extra B-roll (coffee, shoes, skyline).
+
+**Voiceovers:** for each video, send the series, a clip list in order, the length (30 seconds is about 75 words), details to include, and the vibe.$$
+where section_key = 'gear';
+
+update tiktok_sections set
+  content = $$Business-trip content is fine if it shows the experience, not the business. Check the company's social media policy, or ask your manager, before posting.
+
+**Keep off camera:** company name, logo or badge, laptop screens and documents, meeting rooms, client and supplier sites, factory floors, coworkers who haven't agreed to be filmed, and who you're meeting.
+
+**Safe video ideas:** what I pack for a work trip, airport fits, hotel room tour, room service and local food reviews, getting ready for a work dinner, and "5 Till ATE: out-of-town edition."
+
+**China extras:** a 14-hour flight survival routine, trying food I can't pronounce, how paying works there (Alipay and WeChat Pay), a convenience store haul, the high-speed train, and a nighttime walk after work.
+
+**China logistics:** TikTok, Instagram and Google are blocked there. Check with IT about an eSIM or VPN on work devices, film everything during the trip, and post once you're home. Ask before filming people up close.$$
+where section_key = 'travel';
+
+update tiktok_sections set
+  content = $$The goal is that viewers can't find your job, company, home address or phone number, even if the page takes off.
+
+- [ ] Search your own name plus "Houston" and note what comes up
+- [ ] Opt out of people-search sites (Whitepages, Spokeo, BeenVerified, Radaris, TruePeopleSearch), or pay a removal service such as DeleteMe, Incogni or Optery
+- [ ] Set up Google's "Results about you" alerts
+- [ ] Lock down LinkedIn: limit public visibility and drop the company name from your headline
+- [ ] Make personal Instagram, Facebook and Venmo private
+- [ ] Use a creator name with no last name
+- [ ] Create a brand-only email, a Google Voice number, and a PO box or virtual mailbox for PR packages
+- [ ] Turn off location tags and post with a delay, especially for regular spots like the gym
+- [ ] Before posting, check every video for office exteriors, badges, logos, street signs, license plates, mail and reflections
+- [ ] After you move, run data-broker removals again a few months later$$
+where section_key = 'privacy';
+
+update tiktok_sections set
+  content = $$Work through these in order to get the first episodes posted in January.
+
+- [ ] Lock in the handle and creator name on TikTok, Instagram and YouTube
+- [ ] Finish the privacy setup above before the first post
+- [ ] Decide on the camera purchase and buy a light
+- [ ] Choose an editing app and practice the five core skills
+- [ ] Write the Brown Girl Blueprint intro, exit and episode format
+- [ ] Film and post the first 5 Till ATE, Dressed to Desk and Side Plot Saturday episodes
+- [ ] Batch-film a week of content and keep the 4–6 posts a week rhythm
+- [ ] Review after 30 days: which series and hooks got the most views, saves and comments$$
+where section_key = 'launch';
