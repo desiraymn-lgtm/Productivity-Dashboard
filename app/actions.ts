@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { sql } from '@/lib/db';
 import { currentDateKey } from '@/lib/dates';
+import { toggleChecklistLine } from '@/lib/richtext';
 
 // ---------- Tasks ----------
 
@@ -150,6 +151,17 @@ export async function updateGymSection(sectionKey: string, formData: FormData) {
   revalidatePath('/gym');
 }
 
+export async function toggleGymChecklistItem(sectionKey: string, lineIndex: number) {
+  const [row] = (await sql`select content from gym_sections where section_key = ${sectionKey}`) as {
+    content: string;
+  }[];
+  const nextContent = row && toggleChecklistLine(row.content, lineIndex);
+  if (nextContent == null) return;
+
+  await sql`update gym_sections set content = ${nextContent}, updated_at = now() where section_key = ${sectionKey}`;
+  revalidatePath('/gym');
+}
+
 // ---------- Vending ----------
 
 export async function updateVendingSection(sectionKey: string, formData: FormData) {
@@ -161,11 +173,31 @@ export async function updateVendingSection(sectionKey: string, formData: FormDat
   revalidatePath('/vending');
 }
 
+export async function toggleVendingChecklistItem(sectionKey: string, lineIndex: number) {
+  const [row] = (await sql`select content from vending_sections where section_key = ${sectionKey}`) as {
+    content: string;
+  }[];
+  const nextContent = row && toggleChecklistLine(row.content, lineIndex);
+  if (nextContent == null) return;
+
+  await sql`update vending_sections set content = ${nextContent}, updated_at = now() where section_key = ${sectionKey}`;
+  revalidatePath('/vending');
+}
+
 // ---------- TikTok plan ----------
 
 export async function updateTiktokVision(formData: FormData) {
   const content = String(formData.get('content') || '');
   await sql`update tiktok_vision set content = ${content}, updated_at = now() where id = 1`;
+  revalidatePath('/tiktok');
+}
+
+export async function toggleTiktokVisionChecklistItem(lineIndex: number) {
+  const [row] = (await sql`select content from tiktok_vision where id = 1`) as { content: string }[];
+  const nextContent = row && toggleChecklistLine(row.content, lineIndex);
+  if (nextContent == null) return;
+
+  await sql`update tiktok_vision set content = ${nextContent}, updated_at = now() where id = 1`;
   revalidatePath('/tiktok');
 }
 
@@ -333,18 +365,6 @@ export async function toggleGoalStatus(id: number, currentStatus: string) {
   const next = currentStatus === 'achieved' ? 'active' : 'achieved';
   const achievedAt = next === 'achieved' ? new Date().toISOString() : null;
   await sql`update goals set status = ${next}, achieved_at = ${achievedAt} where id = ${id}`;
-  revalidatePath('/goals');
-}
-
-export async function markGoalAchieved(id: number, formData: FormData) {
-  const month = Number(formData.get('month'));
-  const year = Number(formData.get('year'));
-  const achievedAt =
-    Number.isFinite(month) && Number.isFinite(year)
-      ? new Date(Date.UTC(year, month - 1, 1)).toISOString()
-      : new Date().toISOString();
-
-  await sql`update goals set status = 'achieved', achieved_at = ${achievedAt} where id = ${id}`;
   revalidatePath('/goals');
 }
 

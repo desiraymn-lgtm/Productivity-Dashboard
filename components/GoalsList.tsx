@@ -1,6 +1,5 @@
 import { toggleGoalStatus, deleteGoal } from '@/app/actions';
 import { formatDate } from '@/lib/dates';
-import GoalAchieveForm from './GoalAchieveForm';
 import GoalCategorySelect from './GoalCategorySelect';
 import type { Goal } from '@/lib/types';
 
@@ -36,8 +35,19 @@ function GoalCard({ goal }: { goal: Goal }) {
 
   return (
     <div className={`prospect-card${isAchieved ? ' is-achieved' : ''}`}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <span className="prospect-name">{goal.title}</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, minWidth: 0 }}>
+          <form action={toggleWithId}>
+            <button
+              type="submit"
+              className={`checkbox${isAchieved ? ' is-checked' : ''}`}
+              aria-label={isAchieved ? 'Mark as active' : 'Mark as achieved'}
+            >
+              {isAchieved ? '✓' : ''}
+            </button>
+          </form>
+          <span className={`prospect-name${isAchieved ? ' is-done' : ''}`}>{goal.title}</span>
+        </div>
         <form action={deleteWithId}>
           <button type="submit" className="row-delete" aria-label="Delete goal">
             ×
@@ -48,20 +58,6 @@ function GoalCard({ goal }: { goal: Goal }) {
       {goal.notes && <p className="book-notes">{goal.notes}</p>}
       {isAchieved && goal.achieved_at && (
         <span className="prospect-meta">Achieved {formatDate(goal.achieved_at, { month: 'long', year: 'numeric' })}</span>
-      )}
-
-      {isAchieved ? (
-        <form action={toggleWithId}>
-          <button
-            type="submit"
-            className="status-pill status-finished"
-            style={{ border: 'none', cursor: 'pointer', marginTop: 4 }}
-          >
-            ✓ Achieved — move back to active
-          </button>
-        </form>
-      ) : (
-        <GoalAchieveForm goalId={goal.id} />
       )}
     </div>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { updateGymSection } from '@/app/actions';
+import { updateGymSection, toggleGymChecklistItem } from '@/app/actions';
 import { RichText } from '@/lib/richtext';
 import type { GymSection } from '@/lib/types';
 
@@ -9,6 +9,7 @@ export default function GymSectionEditor({ section }: { section: GymSection }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const saveWithKey = updateGymSection.bind(null, section.section_key);
+  const toggleChecklist = toggleGymChecklistItem.bind(null, section.section_key);
 
   return (
     <div className="plan-year-card">
@@ -53,7 +54,7 @@ export default function GymSectionEditor({ section }: { section: GymSection }) {
             </form>
           ) : section.content.trim() ? (
             <div className="richtext">
-              <RichText content={section.content} />
+              <RichText content={section.content} onToggle={toggleChecklist} />
             </div>
           ) : (
             <p className="empty">Nothing here yet — click Edit to add it.</p>

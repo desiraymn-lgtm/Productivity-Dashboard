@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { updateTiktokVision } from '@/app/actions';
+import { updateTiktokVision, toggleTiktokVisionChecklistItem } from '@/app/actions';
 import { RichText } from '@/lib/richtext';
 
 export default function TiktokVisionCard({ content }: { content: string }) {
@@ -34,7 +34,7 @@ export default function TiktokVisionCard({ content }: { content: string }) {
         </form>
       ) : content.trim() ? (
         <div className="richtext">
-          <RichText content={content} />
+          <RichText content={content} onToggle={toggleTiktokVisionChecklistItem} />
         </div>
       ) : (
         <p className="empty">Nothing here yet — click Edit to add your TikTok vision.</p>

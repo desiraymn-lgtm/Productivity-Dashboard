@@ -16,13 +16,42 @@ function parseInline(text: string): (string | JSX.Element)[] {
 }
 
 const CHECKLIST_ITEM = /^- \[([ x])\] (.*)$/;
+const CHECKLIST_MARKER = /^(- \[)([ x])(\] .*)$/;
+
+/**
+ * Flips a single `- [ ]` / `- [x]` line within a stored content blob, by
+ * absolute line number (as RichText reports via onToggle). Returns null if
+ * that line isn't a checklist item (e.g. stale index after a manual edit).
+ */
+export function toggleChecklistLine(content: string, lineIndex: number): string | null {
+  const lines = content.split('\n');
+  const line = lines[lineIndex];
+  if (line == null) return null;
+
+  const match = line.match(CHECKLIST_MARKER);
+  if (!match) return null;
+
+  lines[lineIndex] = `${match[1]}${match[2] === 'x' ? ' ' : 'x'}${match[3]}`;
+  return lines.join('\n');
+}
 
 /**
  * Purpose-built renderer for the small set of markdown patterns this app's
  * own seed content uses (## headings, - [ ] checklists, - bullets, | tables,
  * **bold**, and plain paragraphs) — not a general-purpose markdown parser.
+ *
+ * `onToggle`, when given, is a server action bound to the section's own
+ * identifier (section key, row id, etc) — RichText binds the checklist
+ * item's absolute line number on top of that, so each checkbox becomes a
+ * zero-arg form action.
  */
-export function RichText({ content }: { content: string }) {
+export function RichText({
+  content,
+  onToggle,
+}: {
+  content: string;
+  onToggle?: (lineIndex: number) => void | Promise<void>;
+}) {
   const lines = content.split('\n');
   const blocks: JSX.Element[] = [];
   let i = 0;
@@ -82,20 +111,32 @@ export function RichText({ content }: { content: string }) {
     }
 
     if (CHECKLIST_ITEM.test(line)) {
-      const items: { checked: boolean; text: string }[] = [];
+      const items: { checked: boolean; text: string; lineIndex: number }[] = [];
       while (i < lines.length) {
         const m = lines[i].match(CHECKLIST_ITEM);
         if (!m) break;
-        items.push({ checked: m[1] === 'x', text: m[2] });
+        items.push({ checked: m[1] === 'x', text: m[2], lineIndex: i });
         i++;
       }
       blocks.push(
         <ul key={key++} className="richtext-checklist">
-          {items.map((item, ii) => (
-            <li key={ii} className={item.checked ? 'is-checked' : ''}>
-              <span className="richtext-check" aria-hidden="true">
-                {item.checked ? '✓' : ''}
-              </span>
+          {items.map((item) => (
+            <li key={item.lineIndex} className={item.checked ? 'is-checked' : ''}>
+              {onToggle ? (
+                <form action={onToggle.bind(null, item.lineIndex)}>
+                  <button
+                    type="submit"
+                    className="richtext-check"
+                    aria-label={item.checked ? 'Mark as not done' : 'Mark as done'}
+                  >
+                    {item.checked ? '✓' : ''}
+                  </button>
+                </form>
+              ) : (
+                <span className="richtext-check" aria-hidden="true">
+                  {item.checked ? '✓' : ''}
+                </span>
+              )}
               {parseInline(item.text)}
             </li>
           ))}

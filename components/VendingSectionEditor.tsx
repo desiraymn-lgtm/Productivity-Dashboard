@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { updateVendingSection } from '@/app/actions';
+import { updateVendingSection, toggleVendingChecklistItem } from '@/app/actions';
 import { RichText } from '@/lib/richtext';
 import type { VendingSection } from '@/lib/types';
 
@@ -9,6 +9,7 @@ export default function VendingSectionEditor({ section }: { section: VendingSect
   const [isOpen, setIsOpen] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const saveWithKey = updateVendingSection.bind(null, section.section_key);
+  const toggleChecklist = toggleVendingChecklistItem.bind(null, section.section_key);
 
   return (
     <div className="plan-year-card">
@@ -53,7 +54,7 @@ export default function VendingSectionEditor({ section }: { section: VendingSect
             </form>
           ) : section.content.trim() ? (
             <div className="richtext">
-              <RichText content={section.content} />
+              <RichText content={section.content} onToggle={toggleChecklist} />
             </div>
           ) : (
             <p className="empty">Nothing here yet — click Edit to add it.</p>

@@ -1156,6 +1156,10 @@ select {
   line-height: 1.5;
 }
 
+.richtext-checklist li form {
+  display: contents;
+}
+
 .richtext-check {
   flex: 0 0 auto;
   width: 18px;
@@ -1163,6 +1167,9 @@ select {
   border-radius: 5px;
   border: 1px solid var(--taupe);
   margin-top: 1px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1616,6 +1623,16 @@ select {
 .prospect-name {
   font-weight: 600;
   font-size: 14px;
+}
+
+.prospect-name.is-done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.prospect-card.is-achieved {
+  background: rgba(111, 125, 94, 0.06);
+  border-color: rgba(111, 125, 94, 0.3);
 }
 
 .prospect-meta {
